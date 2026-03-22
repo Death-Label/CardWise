@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardWise — Guia Definitivo de Cartões de Crédito 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='6' width='30' height='20' rx='3' fill='%23C9A84C'/%3E%3Crect x='1' y='12' width='30' height='5' fill='%230a0800' opacity='.45'/%3E%3Crect x='5' y='20' width='8' height='3' rx='1' fill='%230a0800' opacity='.4'/%3E%3Crect x='15' y='20' width='5' height='3' rx='1' fill='%230a0800' opacity='.3'/%3E%3Crect x='4' y='8' width='6' height='4' rx='1' fill='%23f9e077' opacity='.7'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='3' fill='%23C9A84C'/%3E%3Crect x='2' y='12' width='28' height='5' fill='%230a0800' opacity='0.45'/%3E%3Crect x='6' y='20' width='8' height='3' rx='1' fill='%230a0800' opacity='0.5'/%3E%3Crect x='6' y='9' width='5' height='4' rx='1' fill='%23f9e077' opacity='0.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#08090D;--bg2:#0E1018;--surface:#111318;--surface2:#181A22;--border2:rgba(255,255,255,0.07);--white:#F0F0F0;--muted:#8B8D97;--nav-bg:rgba(8,9,13,0.9);--modal-bg:#111318;--card-shine:rgba(255,255,255,0.10);}
+[data-theme="light"]{--bg:#F4F3EF;--bg2:#ECEAE4;--surface:#FFFFFF;--surface2:#F0EEE9;--border2:rgba(0,0,0,0.08);--white:#1A1A1F;--muted:#6B6D77;--nav-bg:rgba(244,243,239,0.93);--modal-bg:#FFFFFF;--card-shine:rgba(255,255,255,0.18);}
+:root{--gold:#C9A84C;--gold2:#E8C97A;--gold3:rgba(201,168,76,0.10);--border:rgba(201,168,76,0.18);--danger:#E05252;--success:#3DA87A;--info:#4A90D9;--ff-display:'Playfair Display',Georgia,serif;--ff-body:'DM Sans',sans-serif;--ff-mono:'DM Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:var(--ff-body);font-size:16px;line-height:1.6;overflow-x:hidden;transition:background .35s,color .35s;}
+@media(pointer:fine){body{cursor:none;}}
+#cursor{display:none;position:fixed;top:0;left:0;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .18s,height .18s;will-change:transform;}
+@media(pointer:fine){#cursor{display:block;}}
+#cursor.hovering{width:22px;height:22px;background:transparent;border:1.5px solid var(--gold);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;line-height:1.15;}
+.mono{font-family:var(--ff-mono);}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);transition:background .35s;}
+.nav-logo{font-family:var(--ff-display);font-size:1.35rem;font-weight:700;color:var(--gold);text-decoration:none;}
+.nav-right{display:flex;align-items:center;gap:.5rem;}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.theme-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--white);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;cursor:pointer;}
+.theme-btn:hover{border-color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;cursor:pointer;}
+.hamburger span{width:22px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:61px;left:0;right:0;z-index:199;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);padding:1.25rem 2rem;flex-direction:column;gap:1rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--muted);text-decoration:none;font-size:1rem;font-weight:500;padding:.5rem 0;border-bottom:1px solid var(--border2);}
+@media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+/* HERO */
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 5rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(201,168,76,.07) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 15% 80%,rgba(201,168,76,.04) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 85% 70%,rgba(74,144,217,.03) 0%,transparent 60%);transition:opacity .35s;}
+[data-theme="light"] .hero-bg{opacity:.5;}
+.hero-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;background:var(--gold);border-radius:50%;opacity:0;animation:float-up var(--dur,8s) var(--delay,0s) ease-in-out infinite;}
+@keyframes float-up{0%{opacity:0;transform:translateY(0) scale(1);}20%{opacity:.6;}80%{opacity:.2;}100%{opacity:0;transform:translateY(-100vh) scale(.5);}}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold3);border:1px solid var(--border);color:var(--gold);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.4rem 1rem;border-radius:100px;margin-bottom:1.75rem;animation:fade-in-up .7s ease both;}
+.hero-title{font-size:clamp(2.6rem,8vw,6.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem;animation:fade-in-up .7s .12s ease both;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-subtitle{font-size:clamp(.95rem,2.5vw,1.2rem);color:var(--muted);max-width:520px;margin:0 auto 2.5rem;font-weight:300;animation:fade-in-up .7s .24s ease both;}
+.hero-cta{display:inline-flex;align-items:center;gap:.65rem;background:var(--gold);color:#0a0800;font-family:var(--ff-body);font-size:.875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.9rem 2.25rem;border-radius:100px;text-decoration:none;border:none;transition:transform .2s,box-shadow .2s;box-shadow:0 0 40px rgba(201,168,76,.22);animation:fade-in-up .7s .36s ease both;cursor:pointer;}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(201,168,76,.38);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2rem 3rem;justify-content:center;margin-top:4rem;animation:fade-in-up .7s .48s ease both;}
+.hero-stat{text-align:center;}
+.hero-stat-num{font-family:var(--ff-display);font-size:1.9rem;font-weight:700;color:var(--gold);}
+.hero-stat-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem;}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--muted);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;animation:fade-in 1s 1s ease both;}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scroll-pulse 2s ease-in-out infinite;}
+@keyframes scroll-pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@media(max-width:768px){.hero-scroll{display:none;}}
+
+/* SECTIONS */
+.section-wrapper{max-width:1400px;margin:0 auto;padding:5rem 1.25rem;}
+.section-header{text-align:center;margin-bottom:3.5rem;}
+.section-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;}
+.section-title{font-size:clamp(1.8rem,4.5vw,3.2rem);margin-bottom:.75rem;}
+.section-sub{color:var(--muted);max-width:480px;margin:0 auto;font-weight:300;font-size:.95rem;}
+
+/* FILTERS */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:3.5rem;}
+.filter-pill{background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:var(--ff-body);font-size:.78rem;font-weight:500;letter-spacing:.04em;padding:.45rem 1.1rem;border-radius:100px;transition:all .2s;white-space:nowrap;cursor:pointer;}
+.filter-pill:hover{border-color:var(--gold);color:var(--gold);}
+.filter-pill.active{background:var(--gold);color:#0a0800;border-color:var(--gold);font-weight:600;}
+
+/* CARD GRID */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem;}
+@media(max-width:680px){.card-grid{grid-template-columns:1fr;}}
+.card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;overflow:hidden;transition:transform .3s ease,border-color .3s ease;position:relative;will-change:transform;}
+.card::before{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,rgba(201,168,76,.06) 0%,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:0;}
+@media(hover:hover){.card:hover{border-color:rgba(201,168,76,.35);}.card:hover::before{opacity:1;}}
+.card-visual{height:155px;position:relative;overflow:hidden;}
+.card-chip{position:absolute;top:1.1rem;left:1.1rem;width:26px;height:20px;background:linear-gradient(135deg,#d4af37,#f9e077,#b8860b);border-radius:4px;opacity:.85;}
+.card-number{position:absolute;bottom:2.4rem;left:1.1rem;font-family:var(--ff-mono);font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.15em;}
+.card-name-visual{position:absolute;bottom:1rem;left:1.1rem;font-family:var(--ff-display);font-size:.78rem;font-weight:700;color:rgba(255,255,255,.85);}
+.card-brand-logo{position:absolute;bottom:1rem;right:1.1rem;font-size:.62rem;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;}
+.card-shine{position:absolute;inset:0;background:linear-gradient(135deg,var(--card-shine) 0%,transparent 50%,rgba(255,255,255,.03) 100%);pointer-events:none;}
+.card-badge-type{position:absolute;top:.9rem;right:.9rem;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;border-radius:100px;backdrop-filter:blur(8px);}
+.badge-prepago{background:rgba(245,158,11,.25);color:#FCD34D;border:1px solid rgba(245,158,11,.4);}
+.badge-credito{background:rgba(255,255,255,.1);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.18);}
+.card-body{padding:1.1rem;position:relative;z-index:1;}
+.card-title{font-family:var(--ff-display);font-size:1rem;font-weight:700;line-height:1.2;}
+.card-subtitle{font-size:.72rem;color:var(--muted);margin-top:.12rem;margin-bottom:.85rem;}
+.card-badges{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.85rem;}
+.badge{font-size:.62rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.18rem .5rem;border-radius:100px;position:relative;overflow:hidden;}
+.badge::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);animation:shimmer 2.8s ease-in-out infinite;transform:translateX(-100%);}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.badge-black{background:rgba(255,255,255,.06);color:var(--white);border:1px solid rgba(255,255,255,.1);}
+.badge-cashback{background:rgba(61,168,122,.12);color:#5FCFA0;border:1px solid rgba(61,168,122,.25);}
+.badge-milhas{background:rgba(74,144,217,.12);color:#7BB5E8;border:1px solid rgba(74,144,217,.25);}
+.badge-gold{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid var(--border);}
+.badge-semanuidade{background:rgba(61,168,122,.12);color:#5FCFA0;border:1px solid rgba(61,168,122,.25);}
+.badge-cripto{background:rgba(245,158,11,.12);color:#FBBF24;border:1px solid rgba(245,158,11,.25);}
+.badge-inter{background:rgba(255,110,53,.12);color:#FF9060;border:1px solid rgba(255,110,53,.25);}
+.badge-warn{background:rgba(245,158,11,.15);color:#FBBF24;border:1px solid rgba(245,158,11,.3);}
+.card-anuidade{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .6rem;margin-bottom:.85rem;padding:.55rem .75rem;background:rgba(255,255,255,.025);border-radius:8px;border:1px solid var(--border2);}
+[data-theme="light"] .card-anuidade{background:rgba(0,0,0,.03);}
+.anuidade-label{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;}
+.anuidade-val{font-family:var(--ff-mono);font-size:.82rem;font-weight:500;color:var(--white);}
+.anuidade-cond{font-size:.65rem;color:var(--muted);}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.85rem;}
+@media(max-width:400px){.pros-cons{grid-template-columns:1fr;}}
+.pro-con-title{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem;}
+.pro-con-title.pros{color:var(--success);}.pro-con-title.cons{color:var(--danger);}
+.pro-con-list{list-style:none;display:flex;flex-direction:column;gap:.28rem;}
+.pro-con-list li{font-size:.76rem;color:var(--muted);display:flex;align-items:flex-start;gap:.3rem;line-height:1.35;}
+.pros-list li::before{content:'+';color:var(--success);font-weight:700;font-size:.78rem;flex-shrink:0;margin-top:.12rem;}
+.cons-list li::before{content:'−';color:var(--danger);font-weight:700;font-size:.78rem;flex-shrink:0;margin-top:.12rem;}
+.scores{margin-bottom:1rem;}
+.score-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;}
+.score-label{font-size:.67rem;color:var(--muted);width:76px;flex-shrink:0;}
+.score-bar-bg{flex:1;height:3px;background:var(--border2);border-radius:2px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.score-val{font-family:var(--ff-mono);font-size:.62rem;color:var(--gold);width:22px;text-align:right;}
+.card-warning{display:flex;align-items:flex-start;gap:.4rem;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:.55rem .7rem;margin-bottom:.85rem;font-size:.7rem;color:#FBBF24;line-height:1.4;}
+.btn-detail{width:100%;padding:.7rem;background:transparent;border:1px solid var(--border);color:var(--gold);font-family:var(--ff-body);font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-radius:10px;transition:all .2s;cursor:pointer;position:relative;overflow:hidden;}
+.btn-detail::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.1),transparent);opacity:0;transition:opacity .2s;}
+.btn-detail:hover::after{opacity:1;}
+
+/* MODAL */
+#modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:1rem;}
+#modal-overlay.open{opacity:1;pointer-events:all;}
+#modal{background:var(--modal-bg);border:1px solid var(--border);border-radius:22px;max-width:740px;width:100%;max-height:92svh;overflow-y:auto;transform:scale(.95) translateY(18px);transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+#modal-overlay.open #modal{transform:scale(1) translateY(0);}
+.modal-close{position:sticky;top:.85rem;float:right;background:rgba(255,255,255,.07);border:1px solid var(--border2);color:var(--muted);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:.85rem .85rem 0 0;z-index:10;transition:all .2s;cursor:pointer;font-size:14px;line-height:1;}
+.modal-close:hover{background:rgba(255,255,255,.12);color:var(--white);}
+.modal-visual{height:180px;border-radius:22px 22px 0 0;overflow:hidden;}
+.modal-body{padding:1.5rem 1.75rem 2rem;}
+@media(max-width:600px){.modal-body{padding:1.25rem 1.25rem 1.75rem;}}
+.modal-title{font-size:1.75rem;margin-bottom:.2rem;}
+.modal-sub{color:var(--muted);font-size:.875rem;margin-bottom:1.25rem;}
+.modal-section-title{font-family:var(--ff-body);font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:1.25rem 0 .65rem;display:flex;align-items:center;gap:.5rem;}
+.modal-section-title::after{content:'';flex:1;height:1px;background:var(--border2);}
+.modal-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+@media(max-width:500px){.modal-grid2{grid-template-columns:1fr;}}
+.modal-stat{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:.85rem;}
+.modal-stat-label{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.35rem;}
+.modal-stat-val{font-family:var(--ff-mono);font-size:1rem;font-weight:500;color:var(--white);}
+.modal-list{list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+.modal-list li{display:flex;align-items:flex-start;gap:.45rem;font-size:.865rem;}
+.pros-modal li::before{content:'✓';color:var(--success);font-weight:700;margin-top:.1rem;flex-shrink:0;}
+.cons-modal li::before{content:'✗';color:var(--danger);font-weight:700;margin-top:.1rem;flex-shrink:0;}
+.modal-profile{background:var(--surface2);border-radius:10px;padding:.9rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.6;}
+.modal-profile strong{color:var(--white);display:block;margin-bottom:.3rem;font-family:var(--ff-body);font-weight:600;}
+
+/* ── VS SECTION ──────────────────────────────────────────── */
+#vs-section{background:var(--bg2);transition:background .35s;}
+.vs-container{max-width:1200px;margin:0 auto;padding:5rem 1.25rem;}
+.vs-selectors{display:grid;grid-template-columns:1fr auto 1fr;gap:1.25rem;align-items:start;margin-top:2.5rem;}
+@media(max-width:700px){.vs-selectors{grid-template-columns:1fr;}.vs-middle{display:flex;justify-content:center;}}
+.vs-panel{background:var(--surface);border:1px solid var(--border2);border-radius:18px;overflow:hidden;}
+.vs-select-area{padding:1.25rem;border-bottom:1px solid var(--border2);}
+.vs-select-area label{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:.45rem;}
+.vs-select{width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--white);font-family:var(--ff-body);font-size:.875rem;padding:.7rem .9rem;border-radius:9px;appearance:none;cursor:pointer;transition:border-color .2s;}
+.vs-select:focus{outline:none;border-color:var(--gold);}
+.vs-custom-input-wrap{padding:0 1.25rem 1.25rem;display:none;}
+.vs-custom-input-wrap.show{display:block;}
+.vs-custom-input{width:100%;background:var(--surface2);border:1px solid var(--gold);color:var(--white);font-family:var(--ff-body);font-size:.875rem;padding:.65rem .9rem;border-radius:9px;margin-top:.65rem;}
+.vs-custom-input::placeholder{color:var(--muted);}
+.vs-custom-input:focus{outline:none;}
+.vs-badge{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:var(--ff-display);font-size:1.1rem;font-weight:900;color:#0a0800;box-shadow:0 0 36px rgba(201,168,76,.28);flex-shrink:0;}
+.btn-compare{padding:.9rem 1.5rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0800;font-family:var(--ff-body);font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:none;border-radius:11px;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-top:1.25rem;box-shadow:0 4px 18px rgba(201,168,76,.22);white-space:nowrap;}
+.btn-compare:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.32);}
+
+/* VS Result - Visual Cards */
+.vs-result-wrap{margin-top:2rem;display:none;}
+.vs-result-wrap.visible{display:block;animation:fade-in-up .5s ease;}
+.vs-cards-display{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.5rem;}
+@media(max-width:600px){.vs-cards-display{grid-template-columns:1fr;}}
+.vs-card{background:var(--surface);border:1px solid var(--border2);border-radius:18px;overflow:hidden;}
+.vs-card-header{height:120px;position:relative;}
+.vs-card-header-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 60%);pointer-events:none;}
+.vs-card-label{position:absolute;top:.75rem;left:.9rem;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+.vs-card-name{position:absolute;bottom:.75rem;left:.9rem;font-family:var(--ff-display);font-weight:700;font-size:.9rem;color:#fff;}
+.vs-card-brand{position:absolute;bottom:.75rem;right:.9rem;font-size:.6rem;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.1em;}
+.vs-card-winner-badge{position:absolute;top:.75rem;right:.9rem;background:var(--gold);color:#0a0800;font-size:.6rem;font-weight:700;padding:.15rem .5rem;border-radius:100px;letter-spacing:.08em;text-transform:uppercase;}
+.vs-card-body{padding:1rem;}
+.vs-cat-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.vs-cat-item{display:flex;flex-direction:column;gap:.15rem;padding:.55rem .7rem;background:var(--surface2);border-radius:8px;border:1px solid var(--border2);transition:border-color .2s;}
+.vs-cat-item.winner{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.05);}
+.vs-cat-item.loser{opacity:.65;}
+.vs-cat-name{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.vs-cat-val{font-size:.88rem;font-weight:500;color:var(--white);}
+.vs-cat-item.winner .vs-cat-val{color:var(--gold);}
+.vs-cat-item.winner .vs-cat-name::after{content:' ★';color:var(--gold);}
+
+.vs-verdict{background:var(--gold3);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-top:1.25rem;font-size:.875rem;line-height:1.7;color:var(--muted);}
+.vs-verdict strong{color:var(--gold);}
+
+/* AI LOADING */
+.vs-ai-loading{display:none;text-align:center;padding:2.5rem;color:var(--muted);}
+.vs-ai-loading.show{display:block;}
+.ai-spinner{width:32px;height:32px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── AI KEY SETUP ── */
+.ai-key-section{background:var(--surface);border:1px solid var(--border2);border-radius:18px;padding:1.5rem;margin-top:2rem;}
+[data-key-saved="true"] .ai-key-section{display:none;}
+.ai-key-title{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem;}
+.ai-pulse{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;background:rgba(201,168,76,.15);border:1px solid var(--border);border-radius:50%;font-size:11px;position:relative;}
+.ai-pulse::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold);animation:pulse-ring 2s ease-out infinite;}
+@keyframes pulse-ring{0%{transform:scale(.85);opacity:.8;}100%{transform:scale(1.5);opacity:0;}}
+.ai-key-desc{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
+.ai-key-desc a{color:var(--gold);text-decoration:none;}
+.ai-key-desc a:hover{text-decoration:underline;}
+.ai-key-steps{background:var(--surface2);border-radius:10px;padding:.9rem 1rem;margin-bottom:1rem;font-size:.82rem;color:var(--muted);line-height:1.8;}
+.ai-key-steps ol{padding-left:1.1rem;}
+.ai-key-steps li{margin-bottom:.2rem;}
+.ai-key-input-row{display:flex;gap:.65rem;flex-wrap:wrap;}
+.ai-key-input{flex:1;min-width:200px;background:var(--surface2);border:1px solid var(--border2);color:var(--white);font-family:var(--ff-mono);font-size:.82rem;padding:.7rem .9rem;border-radius:9px;}
+.ai-key-input:focus{outline:none;border-color:var(--gold);}
+.ai-key-save{background:var(--gold);color:#0a0800;font-family:var(--ff-body);font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:none;border-radius:9px;padding:.7rem 1.25rem;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.ai-key-save:hover{background:var(--gold2);}
+.ai-key-status{font-size:.75rem;margin-top:.5rem;color:var(--success);display:none;}
+
+/* AI tooltip on VS */
+.vs-ai-tooltip{position:relative;display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--muted);margin-top:.6rem;cursor:help;}
+.vs-ai-tooltip .ai-pulse{width:16px;height:16px;font-size:9px;}
+.vs-ai-tooltip:hover .tip-box{opacity:1;pointer-events:all;transform:translateY(0);}
+.tip-box{position:absolute;bottom:calc(100% + .6rem);left:0;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.75rem;font-size:.75rem;line-height:1.55;color:var(--muted);width:260px;opacity:0;pointer-events:none;transform:translateY(4px);transition:all .2s;z-index:50;}
+.tip-box strong{color:var(--white);}
+
+/* QUIZ */
+#quiz-section .section-wrapper{max-width:780px;}
+.quiz-step{display:none;}.quiz-step.active{display:block;animation:fade-in-up .4s ease;}
+.quiz-question{font-family:var(--ff-display);font-size:clamp(1.4rem,3.5vw,1.9rem);margin-bottom:.6rem;}
+.quiz-desc{color:var(--muted);margin-bottom:1.75rem;font-size:.9rem;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+@media(max-width:500px){.quiz-options{grid-template-columns:1fr;}}
+.quiz-option{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:1.1rem 1.25rem;font-family:var(--ff-body);font-size:.875rem;color:var(--white);text-align:left;transition:all .2s;cursor:pointer;}
+.quiz-option:hover{border-color:var(--gold);background:var(--gold3);transform:translateY(-2px);}
+.quiz-option strong{display:block;font-size:.95rem;font-weight:600;margin-bottom:.2rem;}
+.quiz-option span{font-size:.76rem;color:var(--muted);}
+.quiz-progress{display:flex;gap:.4rem;margin-bottom:2.25rem;}
+.quiz-dot{width:7px;height:7px;border-radius:50%;background:var(--border2);transition:all .3s;}
+.quiz-dot.active{background:var(--gold);width:22px;border-radius:3px;}
+.quiz-dot.done{background:rgba(201,168,76,.38);}
+#quiz-result{display:none;animation:fade-in-up .5s ease;}
+#quiz-result.show{display:block;}
+.result-cards{display:flex;flex-direction:column;gap:.9rem;margin-top:1.75rem;}
+.result-card{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:1.1rem;display:flex;align-items:flex-start;gap:.9rem;transition:border-color .2s;}
+.result-card:hover{border-color:var(--gold);}
+.result-card-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:.35rem;}
+.result-card-title{font-family:var(--ff-display);font-size:1.05rem;font-weight:700;margin-bottom:.2rem;}
+.result-card-reason{font-size:.8rem;color:var(--muted);line-height:1.5;}
+.btn-restart{margin-top:1.75rem;padding:.75rem 1.75rem;background:transparent;border:1px solid var(--border);color:var(--gold);font-family:var(--ff-body);font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;transition:all .2s;cursor:pointer;}
+.btn-restart:hover{background:var(--gold3);}
+
+/* FOOTER */
+footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2);background:var(--bg);transition:background .35s;}
+.footer-logo{font-family:var(--ff-display);font-size:1.6rem;font-weight:700;color:var(--gold);margin-bottom:.85rem;}
+.footer-disclaimer{max-width:560px;margin:0 auto 1.25rem;font-size:.78rem;color:var(--muted);line-height:1.7;}
+.footer-update{font-size:.7rem;color:rgba(139,141,151,.45);letter-spacing:.05em;}
+
+/* ANIMATIONS */
+@keyframes fade-in-up{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade-in{from{opacity:0;}to{opacity:1;}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+
+<nav>
+  <a class="nav-logo" href="#">CardWise</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#cards">Cartões</a><a href="#vs-section">Comparar</a><a href="#quiz-section">Quiz</a>
+    </div>
+    <button class="theme-btn" id="theme-btn" title="Alternar tema">☀️</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#cards" class="mm-link">Cartões</a>
+  <a href="#vs-section" class="mm-link">Comparar</a>
+  <a href="#quiz-section" class="mm-link">Quiz</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-badge">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Guia Independente · Atualizado Março 2026
+  </div>
+  <h1 class="hero-title">Chega de<br><em>cartão ruim.</em><br>Você merece mais.</h1>
+  <p class="hero-subtitle">Comparamos os melhores cartões do Brasil com honestidade total — benefícios, armadilhas e tudo que os bancos escondem.</p>
+  <a href="#cards" class="hero-cta">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    Ver os melhores cartões
+  </a>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">14</div><div class="hero-stat-label">Cartões analisados</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Independente</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">0</div><div class="hero-stat-label">Patrocinadores</div></div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>rolar</div>
+</section>
+<div class="divider"></div>
+
+<!-- CARDS -->
+<section id="cards">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Análise Completa</div>
+      <h2 class="section-title">Os melhores do mercado</h2>
+      <p class="section-sub">Benefícios reais e pontos negativos com igual destaque.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="filter-pill active" data-filter="all">Todos</button>
+      <button class="filter-pill" data-filter="semanuidade">Sem Anuidade</button>
+      <button class="filter-pill" data-filter="cashback">Cashback</button>
+      <button class="filter-pill" data-filter="milhas">Milhas</button>
+      <button class="filter-pill" data-filter="black">Black Acessível</button>
+      <button class="filter-pill" data-filter="investidores">Investidores</button>
+      <button class="filter-pill" data-filter="internacional">Internacional</button>
+      <button class="filter-pill" data-filter="cripto">Cripto</button>
+    </div>
+    <div class="card-grid" id="card-grid"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- VS -->
+<section id="vs-section">
+  <div class="vs-container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Comparação Direta</div>
+      <h2 class="section-title">Qual vence o duelo?</h2>
+      <p class="section-sub">Informações reais lado a lado — sem notas abstratas.</p>
+    </div>
+
+    <!-- AI KEY SETUP -->
+    <div class="ai-key-section reveal" id="ai-key-section">
+      <div class="ai-key-title">
+        <span class="ai-pulse">✦</span>
+        Consultar IA para qualquer cartão
+      </div>
+      <p class="ai-key-desc">Com sua chave Gemini API você pode comparar qualquer cartão do mercado — mesmo os que não estão na lista. Usa o <strong>Gemini 2.5 Flash</strong> (gratuito, ~20 comparações/dia). A chave fica salva só no seu navegador.</p>
+      <div class="ai-key-steps">
+        <ol>
+          <li>Acesse <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a></li>
+          <li>Clique em <strong>"Create API Key"</strong> → copie a chave gerada</li>
+          <li>Cole a chave abaixo e clique em Salvar</li>
+        </ol>
+      </div>
+      <div class="ai-key-input-row">
+        <input class="ai-key-input" id="ai-key-input" type="password" placeholder="AIza...">
+        <button class="ai-key-save" id="ai-key-save">Salvar chave</button>
+      </div>
+      <div class="ai-key-status" id="ai-key-status">✓ Chave salva! A opção "Perguntar à IA" apareceu nos seletores.</div>
+    </div>
+
+    <div class="vs-selectors reveal">
+      <div class="vs-panel">
+        <div class="vs-select-area">
+          <label>Cartão 1</label>
+          <select class="vs-select" id="vs-left"></select>
+        </div>
+        <div class="vs-custom-input-wrap" id="wrap-left">
+          <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">Digite o nome do cartão:</div>
+          <input class="vs-custom-input" id="custom-left" placeholder="Ex: Bradesco Elo Nanquim">
+        </div>
+        <div id="vs-preview-left" style="padding:1.1rem;min-height:72px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;"></div>
+      </div>
+      <div class="vs-middle" style="display:flex;flex-direction:column;align-items:center;gap:.85rem;padding-top:.75rem;">
+        <div class="vs-badge">VS</div>
+        <button class="btn-compare" id="btn-compare">⚡ Comparar</button>
+        <div class="vs-ai-tooltip" id="ai-tooltip" style="display:none;">
+          <span class="ai-pulse">✦</span>
+          Powered by Gemini IA
+          <div class="tip-box"><strong>Como funciona?</strong><br>Selecione "Perguntar à IA" em um dos seletores, escreva o nome do cartão e a IA irá pesquisar e comparar em tempo real, gerando uma análise detalhada.<br><br>Usa o <strong>Gemini 2.5 Flash</strong> gratuitamente (~20 consultas/dia). Sua chave fica salva <strong>apenas no seu navegador</strong>.</div>
+        </div>
+      </div>
+      <div class="vs-panel">
+        <div class="vs-select-area">
+          <label>Cartão 2</label>
+          <select class="vs-select" id="vs-right"></select>
+        </div>
+        <div class="vs-custom-input-wrap" id="wrap-right">
+          <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">Digite o nome do cartão:</div>
+          <input class="vs-custom-input" id="custom-right" placeholder="Ex: Itaú Personnalité Visa Infinite">
+        </div>
+        <div id="vs-preview-right" style="padding:1.1rem;min-height:72px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;"></div>
+      </div>
+    </div>
+
+    <div class="vs-ai-loading" id="vs-ai-loading">
+      <div class="ai-spinner"></div>
+      <p style="font-size:.875rem;">Consultando Gemini IA sobre os cartões...</p>
+    </div>
+
+    <div class="vs-result-wrap" id="vs-result-wrap">
+      <div class="vs-cards-display" id="vs-cards-display"></div>
+      <div class="vs-verdict" id="vs-verdict"></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- QUIZ -->
+<section id="quiz-section">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Recomendação Personalizada</div>
+      <h2 class="section-title">Qual cartão é para você?</h2>
+      <p class="section-sub">3 perguntas. Sem enrolação.</p>
+    </div>
+    <div class="quiz-progress reveal">
+      <div class="quiz-dot active"></div><div class="quiz-dot"></div><div class="quiz-dot"></div>
+    </div>
+    <div class="quiz-step active reveal" id="step-0">
+      <h3 class="quiz-question">Qual seu gasto médio no cartão por mês?</h3>
+      <p class="quiz-desc">Considere todas as compras somadas.</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-step="0" data-val="ate1k"><strong>Até R$ 1.000</strong><span>Uso moderado do crédito</span></button>
+        <button class="quiz-option" data-step="0" data-val="1k5k"><strong>R$ 1.000 – R$ 5.000</strong><span>Uso regular, já aproveita benefícios</span></button>
+        <button class="quiz-option" data-step="0" data-val="5k10k"><strong>R$ 5.000 – R$ 10.000</strong><span>Alto consumo, merece um Black</span></button>
+        <button class="quiz-option" data-step="0" data-val="10k"><strong>Acima de R$ 10.000</strong><span>Heavy user, quer o melhor</span></button>
+      </div>
+    </div>
+    <div class="quiz-step" id="step-1">
+      <h3 class="quiz-question">O que você mais valoriza?</h3>
+      <p class="quiz-desc">Seja honesto — isso define tudo.</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-step="1" data-val="cashback"><strong>Dinheiro de volta</strong><span>Cashback direto na fatura</span></button>
+        <button class="quiz-option" data-step="1" data-val="milhas"><strong>Viajar bem e barato</strong><span>Milhas, salas VIP, upgrades</span></button>
+        <button class="quiz-option" data-step="1" data-val="simplicidade"><strong>Simplicidade total</strong><span>Sem complicação, sem letras miúdas</span></button>
+        <button class="quiz-option" data-step="1" data-val="cripto"><strong>Acumular cripto</strong><span>Bitcoin ou outras criptos no dia a dia</span></button>
+      </div>
+    </div>
+    <div class="quiz-step" id="step-2">
+      <h3 class="quiz-question">Você tem reserva financeira para investir?</h3>
+      <p class="quiz-desc">Alguns dos melhores cartões exigem investimentos mínimos.</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-step="2" data-val="nao"><strong>Não, quero zero burocracia</strong><span>Aprovação simples</span></button>
+        <button class="quiz-option" data-step="2" data-val="sim25k"><strong>Sim, tenho R$ 25k+</strong><span>Posso mover dinheiro se valer</span></button>
+        <button class="quiz-option" data-step="2" data-val="sim40k"><strong>Sim, tenho R$ 40k+</strong><span>Quero o melhor disponível</span></button>
+        <button class="quiz-option" data-step="2" data-val="ruim"><strong>Score baixo / negativado</strong><span>Preciso de opção sem análise</span></button>
+      </div>
+    </div>
+    <div id="quiz-result">
+      <h3 class="quiz-question">Seus cartões ideais 🎯</h3>
+      <p class="quiz-desc" id="quiz-result-desc"></p>
+      <div class="result-cards" id="result-cards"></div>
+      <button class="btn-restart" id="btn-restart">Refazer o quiz</button>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<footer>
+  <div class="footer-logo">CardWise</div>
+  <p class="footer-disclaimer">Nenhum cartão desta página patrocina o CardWise. Avaliações independentes baseadas em dados públicos de março de 2026. Condições podem mudar — sempre verifique no site oficial do emissor antes de solicitar.</p>
+  <p class="footer-update">Última atualização: Março de 2026</p>
+</footer>
+
+<div id="modal-overlay">
+  <div id="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-visual" id="modal-visual"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// CARD DATA (atualizado março 2026)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const CARDS=[
+  {id:'inter-win',name:'Inter Win',subtitle:'Mastercard Black',categories:['semanuidade','black'],
+   badges:[{label:'Sem Anuidade',cls:'badge-semanuidade'},{label:'Black',cls:'badge-black'}],
+   anuidade:'Grátis',anuidade_cond:'Sem requisito mínimo',type:'credito',
+   visual:'linear-gradient(135deg,#FF6E35 0%,#C84B11 50%,#6B2005 100%)',brand:'Mastercard',
+   pros:['1% cashback em todas as compras','2 acessos/ano a salas VIP','Benefícios Mastercard Black sem anuidade'],
+   cons:['Cashback tem teto mensal','Exige conta ativa no Inter'],
+   scores:{cashback:70,viagem:55,custo:90,acesso:95,atendimento:78},
+   vsData:{anuidade:'Grátis',isenção:'Sem requisito',cashback:'1% em todas as compras',vip:'2 acessos/ano',milhas:'Não tem programa',acesso:'Fácil (banco digital)'},
+   detail:{fees:{anuidade:'Grátis',iof:'6,38%',juros:'~17,9%/mês'},
+    benefits:['1% cashback em todas as compras','2 acessos/ano a salas VIP','Seguro viagem incluído','Mastercard Black benefits','App Inter com gestão completa'],
+    ideal:'Quem quer Black gratuito sem complicação. Ótimo como principal para gastos até R$3k/mês.',
+    notIdeal:'Quem prioriza milhas aéreas. Para heavy users de viagem, outros entregam mais.'}},
+
+  {id:'nubank-ultravioleta',name:'Nubank Ultravioleta',subtitle:'Mastercard Black',categories:['black','cashback'],
+   badges:[{label:'Black Acessível',cls:'badge-black'},{label:'Cashback',cls:'badge-cashback'}],
+   anuidade:'R$ 89/mês',anuidade_cond:'Isento com fatura ≥ R$ 8.000 ou R$ 50k investidos',type:'credito',
+   visual:'linear-gradient(135deg,#7C3AED 0%,#4C1D95 60%,#2D1266 100%)',brand:'Mastercard',
+   pros:['1,25% cashback ou 2,2 pts/USD em compras','4 acessos Priority Pass + Lounge GRU ilimitado','IOF zerado em compras internacionais (reembolsado)'],
+   cons:['Isenção exige R$8k/mês na fatura (antes era R$5k)','Anuidade subiu para R$89/mês para novos clientes'],
+   scores:{cashback:78,viagem:72,custo:68,acesso:75,atendimento:90},
+   vsData:{anuidade:'R$89/mês',isenção:'Fatura ≥ R$8k ou R$50k investidos',cashback:'1,25% cash ou 2,2 pts/USD',vip:'4x Priority Pass + Lounge GRU ilimitado',milhas:'LATAM Pass, Smiles, Azul',acesso:'Análise de crédito (convite)'},
+   detail:{fees:{anuidade:'R$89/mês (isento com fatura ≥ R$8k ou R$50k investidos)',iof:'Zerado em compras internacionais (reembolsado)',juros:'~15,9%/mês'},
+    benefits:['1,25% cashback ou 2,2 pontos/dólar em todas as compras','9 pontos/dólar ou 5% cashback no Nu Viagens','4 acessos Priority Pass + Lounge GRU ilimitado','IOF zerado em compras internacionais','eSIM 10GB/ano gratuito em 150+ países','Milhas LATAM Pass, Smiles e Azul Fidelidade','Conta global com spread zero (40+ moedas)','Seguro viagem, proteção de compras, concierge'],
+    ideal:'Quem gasta entre R$5k–12k/mês e quer cashback real + benefícios de viagem. O IOF zero e o eSIM grátis são diferenciais que a maioria não contabiliza.',
+    notIdeal:'Quem gasta menos de R$5k/mês — a anuidade de R$89 provavelmente não será coberta pelos benefícios. Espere o convite no app.'}},
+
+  {id:'c6-carbon',name:'C6 Carbon',subtitle:'Mastercard Black',categories:['black','milhas'],
+   badges:[{label:'Black Acessível',cls:'badge-black'},{label:'Milhas',cls:'badge-milhas'}],
+   anuidade:'R$ 98/mês',anuidade_cond:'Isento com fatura ≥ R$ 8.000 ou R$ 50k em renda fixa',type:'credito',
+   visual:'linear-gradient(135deg,#1C1C1C 0%,#2D2D2D 50%,#484848 100%)',brand:'Mastercard',
+   pros:['2,5 pts/USD (até 3,5 pts/USD com investimentos)','Pontos Átomos nunca expiram','4 acessos/ano DragonPass + W Premium'],
+   cons:['Salas VIP ilimitadas só para quem gasta R$20k/mês','App com instabilidades relatadas por usuários'],
+   scores:{cashback:52,viagem:82,custo:62,acesso:70,atendimento:68},
+   vsData:{anuidade:'R$98/mês',isenção:'Fatura ≥ R$8k ou R$50k em renda fixa no C6',cashback:'Até 1,7% (via pontos)',vip:'4 acessos/ano (DragonPass + W Premium)',milhas:'LATAM Pass, Smiles, TudoAzul, TAP',acesso:'Análise de crédito'},
+   detail:{fees:{anuidade:'R$98/mês (isento com fatura ≥ R$8k ou R$50k em renda fixa no C6)',iof:'6,38%',juros:'~16,5%/mês'},
+    benefits:['2,5 pts/USD base (até 3,5 pts/USD com investimentos)','Pontos Átomos nunca expiram','4 acessos/ano: DragonPass + W Premium (1.200+ salas)','Sala Mastercard Black Guarulhos (com gasto de R$15k em 3 meses)','VIP ilimitado para quem gasta R$20k/mês ou R$1M+ investido','Seguro viagem, aluguel de carro, concierge','Até 10 cartões adicionais sem custo','Tags de pedágio e estacionamento (4 unidades)'],
+    ideal:'Viajantes que gastam acima de R$8k/mês e querem o melhor programa de pontos da categoria acessível. Pontos sem validade são um diferencial real.',
+    notIdeal:'Quem espera salas VIP ilimitadas sem gastar R$20k/mês — não é isso que o cartão oferece. Também é caro se não atingir o mínimo para isenção.'}},
+
+  {id:'inter-black',name:'Inter Black',subtitle:'Mastercard Black',categories:['black','semanuidade','investidores'],
+   badges:[{label:'Black',cls:'badge-black'},{label:'Sem Anuidade',cls:'badge-semanuidade'}],
+   anuidade:'Grátis',anuidade_cond:'Fatura ≥ R$ 10.000 ou investimentos no Inter',type:'credito',
+   visual:'linear-gradient(135deg,#C84B11 0%,#7A2A05 60%,#3D1200 100%)',brand:'Mastercard',
+   pros:['Salas VIP ilimitadas','Cashback em compras','Sem anuidade para quem se qualifica'],
+   cons:['Fatura mínima de R$10k inacessível para muitos','Win entrega benefícios similares para quem gasta menos'],
+   scores:{cashback:75,viagem:80,custo:85,acesso:55,atendimento:78},
+   vsData:{anuidade:'Grátis',isenção:'Fatura ≥ R$10k ou investimentos no Inter',cashback:'Cashback em todas as compras',vip:'Salas VIP ilimitadas',milhas:'Não especificado',acesso:'Análise de crédito'},
+   detail:{fees:{anuidade:'Grátis (fatura ≥ R$10k ou investimentos)',iof:'6,38%',juros:'~17,9%/mês'},
+    benefits:['Salas VIP ilimitadas','Cashback em compras','Seguro viagem premium','Mastercard Black benefits','Atendimento Black prioritário'],
+    ideal:'Clientes Inter que gastam acima de R$10k/mês ou têm investimentos no banco. Melhor Black gratuito para heavy users.',
+    notIdeal:'Quem não atinge R$10k/mês — o Inter Win já entrega benefícios similares.'}},
+
+  {id:'xp-infinite',name:'XP Visa Infinite',subtitle:'Visa Infinite',categories:['investidores','milhas'],
+   badges:[{label:'Investidores',cls:'badge-gold'},{label:'Milhas',cls:'badge-milhas'}],
+   anuidade:'Grátis',anuidade_cond:'Com investimentos ≥ R$ 40.000 na XP',type:'credito',
+   visual:'linear-gradient(135deg,#1A1A2E 0%,#16213E 55%,#0F3460 100%)',brand:'Visa',
+   pros:['Salas VIP ilimitadas','Seguro viagem premium para família','Atendimento dedicado Visa Infinite'],
+   cons:['Exige R$40k investidos na XP','Limitado a clientes XP Investimentos'],
+   scores:{cashback:55,viagem:85,custo:78,acesso:45,atendimento:82},
+   vsData:{anuidade:'Grátis',isenção:'R$40k investidos na XP',cashback:'Pontos Visa',vip:'Salas VIP ilimitadas',milhas:'Programas Visa',acesso:'Clientes XP com investimentos'},
+   detail:{fees:{anuidade:'Grátis (investimentos ≥ R$40k na XP)',iof:'6,38%',juros:'~16,9%/mês'},
+    benefits:['Salas VIP ilimitadas worldwide','Programa de pontos Visa','Seguro viagem completo para família','Atendimento Visa Infinite dedicado','Benefícios em hotéis e restaurantes premium'],
+    ideal:'Investidor que já usa ou quer migrar para a XP. Com R$40k lá, é uma das melhores escolhas disponíveis.',
+    notIdeal:'Quem não quer investir na XP. O ecossistema fechado é um limitante real.'}},
+
+  {id:'btg-black',name:'BTG+ Black',subtitle:'Mastercard Black',categories:['investidores','black'],
+   badges:[{label:'Investidores',cls:'badge-gold'},{label:'Black',cls:'badge-black'}],
+   anuidade:'Grátis',anuidade_cond:'Com investimentos ≥ R$ 25.000 no BTG',type:'credito',
+   visual:'linear-gradient(135deg,#0D0D0D 0%,#1A1A1A 50%,#0A2A1A 100%)',brand:'Mastercard',
+   pros:['Salas VIP incluídas','Menor barreira de entrada (R$25k)','Ecossistema BTG completo'],
+   cons:['Ecossistema fechado no BTG','Menos benefícios de viagem que o C6 Carbon'],
+   scores:{cashback:55,viagem:72,custo:80,acesso:55,atendimento:75},
+   vsData:{anuidade:'Grátis',isenção:'R$25k investidos no BTG',cashback:'Pontos BTG',vip:'Salas VIP incluídas',milhas:'Programas BTG',acesso:'Clientes BTG com investimentos'},
+   detail:{fees:{anuidade:'Grátis (investimentos ≥ R$25k no BTG)',iof:'6,38%',juros:'~16,5%/mês'},
+    benefits:['Salas VIP incluídas','Programa de pontos BTG','Mastercard Black benefits','Atendimento especializado','Integração total com conta e investimentos BTG'],
+    ideal:'Quem investe no BTG. Barreira menor que o XP (R$25k vs R$40k) para um perfil mais amplo.',
+    notIdeal:'Quem não pretende usar o BTG. A exigência de R$25k investidos é inviável fora do ecossistema.'}},
+
+  {id:'recargapay-titan',name:'RecargaPay Titan',subtitle:'Mastercard Black',categories:['cashback','black','investidores'],
+   badges:[{label:'Cashback Líder',cls:'badge-cashback'},{label:'Black',cls:'badge-black'}],
+   anuidade:'Grátis',anuidade_cond:'Com R$ 30.000 em CDB no RecargaPay',type:'credito',
+   visual:'linear-gradient(135deg,#0F4C75 0%,#1B262C 55%,#0A1F2D 100%)',brand:'Mastercard',
+   pros:['2% cashback ilimitado — maior flat do mercado','2 acessos/ano a salas VIP','Mastercard Black benefits'],
+   cons:['Transferência de cashback burocrática (sem Pix direto)','Plataforma menos conhecida'],
+   scores:{cashback:98,viagem:50,custo:85,acesso:45,atendimento:65},
+   vsData:{anuidade:'Grátis',isenção:'R$30k em CDB no RecargaPay',cashback:'2% ilimitado (maior do mercado)',vip:'2 acessos/ano',milhas:'Não tem',acesso:'Análise de crédito + R$30k CDB'},
+   detail:{fees:{anuidade:'Grátis (R$30k em CDB no RecargaPay)',iof:'6,38%',juros:'~18,5%/mês'},
+    benefits:['2% cashback ilimitado em todas as compras','2 acessos anuais a salas VIP','Mastercard Black benefits','CDB com rentabilidade acima do CDI'],
+    ideal:'Quem tem ou quer montar reserva e quer o maior cashback. Os 2% são reais e ilimitados.',
+    notIdeal:'Quem precisa resgatar cashback facilmente — o processo é burocrático. E quem não tem R$30k para CDB.'}},
+
+  {id:'sofisa-black',name:'Sofisa Direto Black',subtitle:'Mastercard Black',categories:['cashback','semanuidade'],
+   badges:[{label:'Cashback',cls:'badge-cashback'},{label:'Sem Anuidade',cls:'badge-semanuidade'}],
+   anuidade:'Grátis',anuidade_cond:'Com R$ 20.000 investidos no Sofisa',type:'credito',
+   visual:'linear-gradient(135deg,#1B4332 0%,#2D6A4F 50%,#40916C 100%)',brand:'Mastercard',
+   pros:['5% cashback em restaurantes e delivery','1% cashback nas demais compras','Acesso a salas VIP em Guarulhos'],
+   cons:['Cashback premium restrito a restaurantes','Salas VIP só em Guarulhos'],
+   scores:{cashback:82,viagem:40,custo:83,acesso:50,atendimento:65},
+   vsData:{anuidade:'Grátis',isenção:'R$20k investidos no Sofisa',cashback:'5% restaurantes / 1% demais',vip:'Salas VIP (Aeroporto GRU)',milhas:'Não tem',acesso:'Análise de crédito + R$20k'},
+   detail:{fees:{anuidade:'Grátis (R$20k investidos no Sofisa)',iof:'6,38%',juros:'~17,5%/mês'},
+    benefits:['5% cashback em restaurantes e delivery','1% cashback em todas as outras compras','Acesso a sala VIP no Aeroporto de Guarulhos','Mastercard Black benefits'],
+    ideal:'Quem frequenta restaurantes com regularidade e tem reserva de R$20k. O cashback de 5% em restaurantes é dos melhores do país.',
+    notIdeal:'Quem quase não vai a restaurantes. Fora dessa categoria o 1% é mediano.'}},
+
+  {id:'brb-infinite',name:'BRB Visa Infinite',subtitle:'Visa Infinite',categories:['milhas','black'],
+   badges:[{label:'Milhas',cls:'badge-milhas'},{label:'Black',cls:'badge-black'}],
+   anuidade:'Isenta para correntistas',anuidade_cond:'Banco regional de Brasília',type:'credito',
+   visual:'linear-gradient(135deg,#1A237E 0%,#283593 50%,#3F51B5 100%)',brand:'Visa',
+   pros:['5 pts/USD no Brasil · 7 pts/USD exterior','Priority Pass ilimitado + 3 acompanhantes','Melhor custo-benefício em milhas do mercado'],
+   cons:['Banco regional — difícil acesso fora do DF','Menos reconhecido nacionalmente'],
+   scores:{cashback:40,viagem:95,custo:88,acesso:35,atendimento:65},
+   vsData:{anuidade:'Isenta para correntistas',isenção:'Relacionamento BRB',cashback:'Não é foco',vip:'Priority Pass ilimitado (titular + 3 acomp.)',milhas:'5 pts/USD Brasil · 7 pts/USD exterior',acesso:'Correntistas BRB (DF e região)'},
+   detail:{fees:{anuidade:'Isenta para correntistas BRB',iof:'6,38%',juros:'~16,9%/mês'},
+    benefits:['5 pontos por dólar no Brasil','7 pontos por dólar no exterior','Priority Pass ilimitado para titular + 3 acompanhantes','Seguro viagem completo','Transferência de pontos para programas parceiros'],
+    ideal:'Viajante frequente que mora no DF ou tem acesso ao BRB. A combinação de pontos + Priority Pass ilimitado para acompanhantes é raridade.',
+    notIdeal:'Quem não mora no DF e não tem acesso ao BRB. Banco regional é o principal obstáculo.'}},
+
+  {id:'nomad-infinite',name:'Nomad Explorer',subtitle:'Visa Infinite',categories:['internacional','semanuidade'],
+   badges:[{label:'Internacional',cls:'badge-milhas'},{label:'Sem Anuidade',cls:'badge-semanuidade'}],
+   anuidade:'Grátis',anuidade_cond:'Exige conta Nomad',type:'credito',
+   visual:'linear-gradient(135deg,#0F2027 0%,#203A43 50%,#2C5364 100%)',brand:'Visa',
+   pros:['Zero IOF em compras internacionais','Conta em dólar integrada','Cashback em dólar nas compras'],
+   cons:['Menos vantajoso para uso doméstico','Exige conta Nomad aberta'],
+   scores:{cashback:60,viagem:80,custo:85,acesso:80,atendimento:72},
+   vsData:{anuidade:'Grátis',isenção:'Conta Nomad',cashback:'Cashback em dólar',vip:'Benefícios Visa Infinite',milhas:'Pontos Visa',acesso:'Fácil (banco digital)'},
+   detail:{fees:{anuidade:'Grátis',iof:'0% internacionais / 6,38% nacionais',juros:'~16,9%/mês'},
+    benefits:['Zero IOF em compras internacionais','Conta em dólar integrada','Cashback em dólar','Conversão automática pelo câmbio Nomad','Aceito mundialmente (Visa Infinite)'],
+    ideal:'Quem viaja frequentemente ao exterior ou compra em sites internacionais. A eliminação do IOF (6,38%) gera economia real.',
+    notIdeal:'Quem usa o cartão majoritariamente no Brasil — outros entregam mais valor doméstico.'}},
+
+  {id:'bb-altus',name:'BB Altus Visa',subtitle:'Visa Infinite',categories:['internacional','black','milhas'],
+   badges:[{label:'Novidade 2026',cls:'badge-gold'},{label:'Internacional',cls:'badge-milhas'}],
+   anuidade:'Consultar',anuidade_cond:'Correntistas BB (lançado nov/2025)',type:'credito',
+   visual:'linear-gradient(135deg,#003F7D 0%,#00285A 60%,#001A3D 100%)',brand:'Visa',
+   pros:['Salas VIP ilimitadas','IOF zero em compras internacionais','Benefícios Visa Infinite premium'],
+   cons:['Exclusivo para correntistas BB','Detalhes ainda sendo consolidados (lançamento recente)'],
+   scores:{cashback:55,viagem:90,custo:75,acesso:45,atendimento:72},
+   vsData:{anuidade:'Consultar (BB)',isenção:'Relacionamento BB',cashback:'Pontos BB',vip:'Salas VIP ilimitadas',milhas:'Programa BB',acesso:'Correntistas BB'},
+   detail:{fees:{anuidade:'Consultar no BB (lançamento nov/2025)',iof:'0% internacionais',juros:'~17%/mês'},
+    benefits:['Salas VIP ilimitadas worldwide','IOF zero em compras internacionais','Benefícios Visa Infinite completos','Integração com conta BB','Seguro viagem robusto'],
+    ideal:'Correntista do BB que viaja com frequência. IOF zero + salas VIP ilimitadas é combinação poderosa.',
+    notIdeal:'Quem não é correntista do BB. Produto ainda em rollout inicial.'}},
+
+  {id:'recargapay-inter',name:'RecargaPay Internacional',subtitle:'Mastercard',categories:['internacional','semanuidade'],
+   badges:[{label:'Sem Análise de Crédito',cls:'badge-inter'},{label:'Internacional',cls:'badge-milhas'}],
+   anuidade:'Grátis',anuidade_cond:'Sem análise de crédito',type:'credito',
+   visual:'linear-gradient(135deg,#1B4F72 0%,#154360 60%,#0E2F44 100%)',brand:'Mastercard',
+   pros:['Aprovação sem análise de crédito','1,5% cashback em todas as compras','Inclusive para negativados'],
+   cons:['Limite menor que cartões tradicionais','Mesma burocracia de cashback do Titan'],
+   scores:{cashback:62,viagem:45,custo:72,acesso:98,atendimento:60},
+   vsData:{anuidade:'Grátis',isenção:'Sem requisito',cashback:'1,5% em todas as compras',vip:'Não tem',milhas:'Não tem',acesso:'Sem análise de crédito (negativados ok)'},
+   detail:{fees:{anuidade:'Grátis',iof:'6,38%',juros:'~19%/mês'},
+    benefits:['Aprovação sem análise de crédito','1,5% cashback em todas as compras','Aceito em qualquer estabelecimento Mastercard','Uso internacional habilitado'],
+    ideal:'Quem está reconstruindo o crédito ou negativados. É o ponto de entrada com 1,5% de cashback.',
+    notIdeal:'Quem já tem bom histórico de crédito — pode acessar cartões com benefícios muito mais robustos.'}},
+
+  {id:'bipa',name:'BIPA Card',subtitle:'Mastercard · Bitcoin',categories:['cripto'],
+   badges:[{label:'Cripto',cls:'badge-cripto'},{label:'Bitcoin',cls:'badge-cripto'}],
+   anuidade:'Grátis / R$ 50/mês (Turbo)',anuidade_cond:'Turbo dobra o cashback em BTC',type:'credito',
+   visual:'linear-gradient(135deg,#1A0A00 0%,#3D1900 60%,#7A3800 100%)',brand:'Mastercard',
+   warning:'⚡ Cashback em Bitcoin — ativo volátil. O valor pode multiplicar ou cair significativamente.',
+   pros:['0,5–1% cashback em BTC (Satsback)','BitPix converte Pix recebidos em BTC','Limite até R$160k com BTC/USDT como garantia'],
+   cons:['Taxas de spread encarecem operações','Instabilidade em momentos de volatilidade cripto'],
+   scores:{cashback:65,viagem:20,custo:58,acesso:82,atendimento:60},
+   vsData:{anuidade:'Grátis (básico)',isenção:'Sem requisito',cashback:'0,5–1% em BTC (Satsback)',vip:'Não tem',milhas:'Não tem',acesso:'Análise de crédito'},
+   detail:{fees:{anuidade:'Grátis (básico) / R$50/mês (Turbo)',iof:'6,38%',juros:'~18%/mês'},
+    benefits:['0,5% a 1% de cashback em Bitcoin (Satsback)','BitPix converte qualquer Pix recebido em BTC','+300 mil usuários na plataforma','Uso de BTC/USDT como garantia para até R$160k'],
+    ideal:'Quem já investe em Bitcoin e quer acumular sats no dia a dia. DCA automático com gastos cotidianos.',
+    notIdeal:'Quem não está confortável com a volatilidade do Bitcoin. O cashback pode valer muito ou quase nada.'}},
+
+  {id:'binance-card',name:'Binance Card',subtitle:'Mastercard · Pré-pago',categories:['cripto','internacional'],
+   badges:[{label:'Cripto',cls:'badge-cripto'},{label:'Pré-pago',cls:'badge-warn'}],
+   anuidade:'Grátis',anuidade_cond:'R$30 de taxa se cancelar antes de 1 ano',type:'prepago',
+   visual:'linear-gradient(135deg,#0B0E11 0%,#1A1F2E 60%,#2C3150 100%)',brand:'Mastercard',
+   warning:'⚠️ Cartão pré-pago — não constrói histórico de crédito no Brasil.',
+   pros:['Até 2% cashback em cripto','Suporte a BTC, ETH, SOL, BNB, USDT e +10 criptos','Aceito em 150 milhões de estabelecimentos'],
+   cons:['Pré-pago: não gera limite de crédito','Cashback varia com saldo de BNB na conta'],
+   scores:{cashback:70,viagem:35,custo:65,acesso:88,atendimento:62},
+   vsData:{anuidade:'Grátis',isenção:'Sem requisito',cashback:'Até 2% em cripto (depende de BNB)',vip:'Não tem',milhas:'Não tem',acesso:'Usuários Binance'},
+   detail:{fees:{anuidade:'Grátis (R$30 se cancelar antes de 1 ano)',iof:'6,38%',juros:'N/A (pré-pago)'},
+    benefits:['Até 2% cashback em criptomoedas','Suporte a +10 criptos (BTC, ETH, SOL, BNB, USDT…)','150+ milhões de estabelecimentos Mastercard','Conversão automática de cripto no ato da compra','Relançado out/2025 para todos os brasileiros'],
+    ideal:'Usuário ativo da Binance que quer gastar cripto sem conversão manual.',
+    notIdeal:'Quem não usa cripto — sendo pré-pago, não gera histórico de crédito.'}},
+];
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// VS CATEGORIES (legível para o usuário)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const VS_CATS = [
+  {key:'anuidade',    label:'Anuidade'},
+  {key:'isenção',     label:'Isenção de Anuidade'},
+  {key:'cashback',    label:'Cashback / Retorno'},
+  {key:'vip',         label:'Salas VIP'},
+  {key:'milhas',      label:'Milhas / Pontos'},
+  {key:'acesso',      label:'Quem consegue'},
+];
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// WARN ICON
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const WI='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;margin-top:1px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// RENDER CARDS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function renderCards(filter){
+  const grid=document.getElementById('card-grid');
+  grid.innerHTML='';
+  CARDS.forEach(card=>{
+    if(filter!=='all'&&!card.categories.includes(filter))return;
+    const el=document.createElement('div');
+    el.className='card reveal';
+    const badges=card.badges.map(b=>`<span class="badge ${b.cls}">${b.label}</span>`).join('');
+    const pros=card.pros.map(p=>`<li>${p}</li>`).join('');
+    const cons=card.cons.map(c=>`<li>${c}</li>`).join('');
+    const scores=[{l:'Cashback',k:'cashback'},{l:'Viagem',k:'viagem'},{l:'Custo-Ben.',k:'custo'},{l:'Acesso',k:'acesso'},{l:'Atendimento',k:'atendimento'}]
+      .map(s=>`<div class="score-row"><span class="score-label">${s.l}</span><div class="score-bar-bg"><div class="score-bar-fill" data-val="${card.scores[s.k]}"></div></div><span class="score-val mono">${card.scores[s.k]}</span></div>`).join('');
+    const warn=card.warning?`<div class="card-warning">${WI}${card.warning}</div>`:'';
+    const typeBadge=card.type==='prepago'?'<span class="card-badge-type badge-prepago">Pré-pago</span>':'<span class="card-badge-type badge-credito">Crédito</span>';
+    el.innerHTML=`<div class="card-visual" style="background:${card.visual}"><div class="card-chip"></div>${typeBadge}<div class="card-number">•••• •••• •••• ••••</div><div class="card-name-visual">${card.name}</div><div class="card-brand-logo">${card.brand}</div><div class="card-shine"></div></div><div class="card-body"><div class="card-title">${card.name}</div><div class="card-subtitle">${card.subtitle}</div><div class="card-badges">${badges}</div><div class="card-anuidade"><span class="anuidade-label">Anuidade</span><span class="anuidade-val mono">${card.anuidade}</span><span class="anuidade-cond">· ${card.anuidade_cond}</span></div>${warn}<div class="pros-cons"><div><div class="pro-con-title pros">Positivos</div><ul class="pro-con-list pros-list">${pros}</ul></div><div><div class="pro-con-title cons">Negativos</div><ul class="pro-con-list cons-list">${cons}</ul></div></div><div class="scores">${scores}</div><button class="btn-detail" data-modal="${card.id}">Ver detalhes completos →</button></div>`;
+    grid.appendChild(el);
+  });
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.score-bar-fill').forEach(b=>{ b.style.width=b.dataset.val+'%'; });
+    observeReveal();
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// FILTER
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById('filters').addEventListener('click',function(e){
+  const pill=e.target.closest('.filter-pill');
+  if(!pill)return;
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+  pill.classList.add('active');
+  renderCards(pill.dataset.filter);
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// MODAL
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('.btn-detail[data-modal]');
+  if(!btn)return;
+  openModal(btn.dataset.modal);
+});
+function openModal(id){
+  const c=CARDS.find(x=>x.id===id); if(!c)return;
+  document.getElementById('modal-visual').style.background=c.visual;
+  const pros=c.detail.benefits.map(b=>`<li>${b}</li>`).join('');
+  const cons=c.cons.map(x=>`<li>${x}</li>`).join('');
+  const warn=c.warning?`<div class="card-warning" style="margin-bottom:1.25rem">${WI}${c.warning}</div>`:'';
+  document.getElementById('modal-body').innerHTML=`<h2 class="modal-title">${c.name}</h2><p class="modal-sub">${c.subtitle} · ${c.type==='prepago'?'⚠️ Pré-pago':'Cartão de Crédito'}</p>${warn}<div class="modal-grid2"><div class="modal-stat"><div class="modal-stat-label">Anuidade</div><div class="modal-stat-val">${c.anuidade}</div></div><div class="modal-stat"><div class="modal-stat-label">Isenção</div><div class="modal-stat-val" style="font-size:.78rem;color:var(--muted)">${c.anuidade_cond}</div></div><div class="modal-stat"><div class="modal-stat-label">IOF</div><div class="modal-stat-val">${c.detail.fees.iof}</div></div><div class="modal-stat"><div class="modal-stat-label">Juros rotativos</div><div class="modal-stat-val">${c.detail.fees.juros}</div></div></div><div class="modal-section-title">Benefícios Completos</div><ul class="modal-list pros-modal">${pros}</ul><div class="modal-section-title">Pontos Negativos</div><ul class="modal-list cons-modal">${cons}</ul><div class="modal-section-title">Perfil Ideal</div><div class="modal-profile"><strong>✅ Para você se:</strong>${c.detail.ideal}</div><div class="modal-profile" style="margin-top:.65rem"><strong>❌ Não é para você se:</strong>${c.detail.notIdeal}</div>`;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+document.getElementById('modal-close').onclick=closeModal;
+document.getElementById('modal-overlay').addEventListener('click',function(e){ if(e.target===this)closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); });
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('open'); document.body.style.overflow=''; }
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// VS — SELECTORS SETUP
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const AI_OPT_VAL='__ai__';
+function populateVsSelects(){
+  const vsL=document.getElementById('vs-left'), vsR=document.getElementById('vs-right');
+  [vsL,vsR].forEach(sel=>{
+    sel.innerHTML='<option value="">Escolha um cartão...</option>';
+    CARDS.forEach(c=>{
+      const o=new Option(c.name,c.id);
+      sel.appendChild(o);
+    });
+    // Add AI option only if key is saved
+    if(localStorage.getItem('cw_gemini_key')){
+      const aiOpt=new Option('✦ Outro cartão (Perguntar à IA)',AI_OPT_VAL);
+      sel.appendChild(aiOpt);
+    }
+  });
+}
+
+function vsPreview(sel,el){
+  const c=CARDS.find(x=>x.id===sel.value);
+  if(!c){ el.textContent='Selecione um cartão acima'; return; }
+  el.innerHTML=`<div style="text-align:center"><div style="width:72px;height:46px;border-radius:6px;background:${c.visual};margin:0 auto .5rem;box-shadow:0 4px 16px rgba(0,0,0,.38)"></div><div style="font-family:var(--ff-display);font-weight:700;font-size:.88rem">${c.name}</div><div style="font-size:.72rem;color:var(--muted)">${c.subtitle}</div></div>`;
+}
+document.getElementById('vs-left').onchange=function(){ handleVsChange('left'); };
+document.getElementById('vs-right').onchange=function(){ handleVsChange('right'); };
+function handleVsChange(side){
+  const sel=document.getElementById('vs-'+side);
+  const wrap=document.getElementById('wrap-'+side);
+  const prev=document.getElementById('vs-preview-'+side);
+  if(sel.value===AI_OPT_VAL){
+    wrap.classList.add('show');
+    prev.innerHTML='';
+    document.getElementById('ai-tooltip').style.display='flex';
+  } else {
+    wrap.classList.remove('show');
+    vsPreview(sel,prev);
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// VS — COMPARISON RENDER
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function renderVsResult(cardA, cardB, winnerScores, aiVerdict){
+  const display=document.getElementById('vs-cards-display');
+  display.innerHTML='';
+
+  // Determine total wins per card
+  const aWins=Object.values(winnerScores).filter(w=>w==='a').length;
+  const bWins=Object.values(winnerScores).filter(w=>w==='b').length;
+
+  [cardA,cardB].forEach((card,idx)=>{
+    const side=idx===0?'a':'b';
+    const won=side==='a'?aWins>bWins:bWins>aWins;
+    const cats=VS_CATS.map(cat=>{
+      const w=winnerScores[cat.key];
+      const isWinner=(w===side||w==='tie');
+      const cls=isWinner?(w==='tie'?'':'winner'):'loser';
+      const val=card.vsData?card.vsData[cat.key]:(card[cat.key]||'—');
+      return `<li class="vs-cat-item ${cls}"><span class="vs-cat-name">${cat.label}</span><span class="vs-cat-val">${val}</span></li>`;
+    }).join('');
+    const winnerBadge=won?'<span class="vs-card-winner-badge">Vencedor</span>':'';
+    const el=document.createElement('div');
+    el.className='vs-card';
+    el.innerHTML=`<div class="vs-card-header" style="background:${card.visual||'linear-gradient(135deg,var(--surface2),var(--surface))'}"><div class="vs-card-label">Cartão ${idx+1}</div><div class="vs-card-name">${card.name}</div><div class="vs-card-brand">${card.brand||''}</div>${winnerBadge}<div class="vs-card-header-shine"></div></div><div class="vs-card-body"><ul class="vs-cat-list">${cats}</ul></div>`;
+    display.appendChild(el);
+  });
+
+  // Verdict
+  document.getElementById('vs-verdict').innerHTML=aiVerdict||buildVerdict(cardA,cardB,aWins,bWins);
+  document.getElementById('vs-result-wrap').classList.add('visible');
+}
+
+function buildVerdict(a,b,aW,bW){
+  if(aW===bW)return`Empate técnico! <strong>${a.name}</strong> e <strong>${b.name}</strong> estão nivelados. Escolha pelo critério mais importante para o seu perfil.`;
+  const win=aW>bW?a:b, los=aW>bW?b:a, wW=Math.max(aW,bW), lW=Math.min(aW,bW);
+  return`<strong>${win.name}</strong> vence por ${wW}-${lW} nas categorias analisadas. Para a maioria dos perfis, ${win.name} entrega mais valor. ${los.name} ainda pode ser melhor se você prioriza especificamente: <em>${los.categories.join(', ')}</em>.`;
+}
+
+// Score comparison for local cards
+function calcWinnerScores(a,b){
+  const ws={};
+  const numA={cashback:a.scores.cashback,viagem:a.scores.viagem,custo:a.scores.custo,acesso:a.scores.acesso,atendimento:a.scores.atendimento};
+  const numB={cashback:b.scores.cashback,viagem:b.scores.viagem,custo:b.scores.custo,acesso:b.scores.acesso,atendimento:b.scores.atendimento};
+
+  VS_CATS.forEach(cat=>{
+    // map keys to score keys
+    const map={anuidade:'custo',isenção:'acesso',cashback:'cashback',vip:'viagem',milhas:'viagem',acesso:'acesso'};
+    const sk=map[cat.key]||cat.key;
+    const sA=numA[sk]||50, sB=numB[sk]||50;
+    ws[cat.key]=sA>sB?'a':(sB>sA?'b':'tie');
+  });
+  // special: anuidade comparison
+  const aFree=a.anuidade==='Grátis'||a.anuidade.includes('Isenta');
+  const bFree=b.anuidade==='Grátis'||b.anuidade.includes('Isenta');
+  if(aFree&&!bFree)ws.anuidade='a';
+  else if(bFree&&!aFree)ws.anuidade='b';
+  else ws.anuidade='tie';
+  return ws;
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// VS — COMPARE BUTTON
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById('btn-compare').onclick=async function(){
+  const vsL=document.getElementById('vs-left'), vsR=document.getElementById('vs-right');
+  const lv=vsL.value, rv=vsR.value;
+  if(!lv||!rv)return;
+
+  const lIsAI=(lv===AI_OPT_VAL), rIsAI=(rv===AI_OPT_VAL);
+  const lCard=CARDS.find(c=>c.id===lv), rCard=CARDS.find(c=>c.id===rv);
+
+  document.getElementById('vs-result-wrap').classList.remove('visible');
+
+  if(lIsAI||rIsAI){
+    // AI comparison
+    const apiKey=localStorage.getItem('cw_gemini_key');
+    if(!apiKey){ alert('Por favor, salve sua chave Gemini API primeiro.'); return; }
+    const customL=document.getElementById('custom-left').value.trim();
+    const customR=document.getElementById('custom-right').value.trim();
+    const nameA=lIsAI?customL:lCard.name;
+    const nameB=rIsAI?customR:rCard.name;
+    if(!nameA||!nameB){ alert('Preencha o nome do cartão para a consulta IA.'); return; }
+    await runAIComparison(nameA,nameB,lIsAI?null:lCard,rIsAI?null:rCard,apiKey);
+  } else {
+    if(lv===rv)return;
+    const ws=calcWinnerScores(lCard,rCard);
+    renderVsResult(lCard,rCard,ws,null);
+  }
+};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// AI COMPARISON (Gemini)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+async function runAIComparison(nameA,nameB,knownA,knownB,apiKey){
+  document.getElementById('vs-ai-loading').classList.add('show');
+
+  const prompt=`Você é um especialista em cartões de crédito brasileiros. Compare os cartões "${nameA}" e "${nameB}" para um usuário brasileiro em 2026.
+
+Responda SOMENTE com JSON válido neste formato exato:
+{
+  "cardA": {
+    "name": "Nome exato do cartão",
+    "brand": "Mastercard ou Visa ou Elo",
+    "visual_color": "uma cor hex escura representativa do cartão",
+    "anuidade": "valor mensal ou Grátis",
+    "isenção": "condição para isenção",
+    "cashback": "percentual ou descrição do cashback",
+    "vip": "salas VIP incluídas ou Não tem",
+    "milhas": "programa de milhas ou Não tem",
+    "acesso": "quem consegue o cartão",
+    "pros": ["benefício 1", "benefício 2", "benefício 3"],
+    "cons": ["ponto negativo 1", "ponto negativo 2"]
+  },
+  "cardB": { (mesmos campos) },
+  "winner": "A ou B ou Empate",
+  "winners_by_cat": {
+    "anuidade": "A ou B ou tie",
+    "isenção": "A ou B ou tie",
+    "cashback": "A ou B ou tie",
+    "vip": "A ou B ou tie",
+    "milhas": "A ou B ou tie",
+    "acesso": "A ou B ou tie"
+  },
+  "verdict": "Parágrafo curto e direto explicando o resultado da comparação para um brasileiro decidir qual escolher."
+}`;
+
+  try{
+    const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        contents:[{parts:[{text:prompt}]}],
+        generationConfig:{temperature:.1,maxOutputTokens:4096}
+      })
+    });
+
+    const data=await resp.json();
+
+    // API-level error
+    if(data.error) throw new Error(data.error.message||'Erro na API Gemini.');
+
+    // Collect all text parts
+    const parts=data?.candidates?.[0]?.content?.parts||[];
+    let txt=parts.filter(p=>p.text).map(p=>p.text).join('').trim();
+
+    // Strip markdown fences
+    txt=txt.replace(/^```(?:json)?[\s\S]*?\n?/,'').replace(/```\s*$/,'').trim();
+
+    // Extract first complete JSON object
+    const start=txt.indexOf('{');
+    const end=txt.lastIndexOf('}');
+    if(start===-1||end===-1) throw new Error('JSON');
+    txt=txt.slice(start,end+1);
+
+    const parsed=JSON.parse(txt);
+
+    const buildVsCard=(d)=>({
+      name:d.name, brand:d.brand,
+      visual:`linear-gradient(135deg,${d.visual_color||'#1a1a2e'} 0%,${(d.visual_color||'#1a1a2e')+'88'} 100%)`,
+      vsData:{anuidade:d.anuidade,isencao:d.isencao||d.isenção||'—',cashback:d.cashback,vip:d.vip,milhas:d.milhas,acesso:d.acesso},
+      pros:Array.isArray(d.pros)?d.pros:[],
+      cons:Array.isArray(d.cons)?d.cons:[],
+      categories:[]
+    });
+
+    const cA=knownA||buildVsCard(parsed.cardA);
+    const cB=knownB||buildVsCard(parsed.cardB);
+
+    const ws={};
+    const wc=parsed.winners_by_cat||{};
+    VS_CATS.forEach(cat=>{
+      const raw=wc[cat.key]||wc[cat.key.replace('ã','a')]||'tie';
+      ws[cat.key]=raw==='A'?'a':(raw==='B'?'b':'tie');
+    });
+
+    document.getElementById('vs-ai-loading').classList.remove('show');
+    renderVsResult(cA,cB,ws,`<strong>Análise IA (Gemini 2.5 Flash):</strong> ${parsed.verdict||''}`);
+  } catch(err){
+    document.getElementById('vs-ai-loading').classList.remove('show');
+    let friendlyMsg='Erro ao consultar a IA. ';
+    if(err.message.includes('API_KEY')||err.message.includes('401')||err.message.includes('403'))
+      friendlyMsg+='Chave API invalida ou sem permissao.';
+    else if(err.message.includes('429'))
+      friendlyMsg+='Limite de requisicoes atingido. Aguarde alguns minutos.';
+    else if(err.message.includes('JSON'))
+      friendlyMsg+='A IA retornou um formato inesperado. Tente novamente.';
+    else
+      friendlyMsg+=err.message;
+    document.getElementById('vs-result-wrap').innerHTML=`<div class="vs-verdict" style="display:block;border-color:rgba(224,82,82,.4);color:var(--danger)">${friendlyMsg}</div>`;
+    document.getElementById('vs-result-wrap').classList.add('visible');
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// AI KEY MANAGEMENT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function checkApiKey(){
+  if(localStorage.getItem('cw_gemini_key')){
+    document.getElementById('ai-key-section').style.display='none';
+    document.getElementById('ai-tooltip').style.display='flex';
+    populateVsSelects(); // re-populate with AI option
+  }
+}
+document.getElementById('ai-key-save').onclick=function(){
+  const key=document.getElementById('ai-key-input').value.trim();
+  if(!key||key.length<20){ alert('Chave inválida. Certifique-se de copiar a chave completa.'); return; }
+  localStorage.setItem('cw_gemini_key',key);
+  document.getElementById('ai-key-status').style.display='block';
+  setTimeout(()=>{
+    document.getElementById('ai-key-section').style.display='none';
+    document.getElementById('ai-tooltip').style.display='flex';
+    populateVsSelects();
+  },1800);
+};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// QUIZ
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const qA={};
+document.querySelectorAll('.quiz-option').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    const step=parseInt(this.dataset.step), val=this.dataset.val;
+    qA[step]=val;
+    const dots=document.querySelectorAll('.quiz-dot');
+    dots[step].classList.remove('active'); dots[step].classList.add('done');
+    const next=document.getElementById('step-'+(step+1));
+    if(next){ document.getElementById('step-'+step).classList.remove('active'); next.classList.add('active'); if(dots[step+1])dots[step+1].classList.add('active'); }
+    else{ document.getElementById('step-'+step).classList.remove('active'); showResult(); }
+  });
+});
+function showResult(){
+  const[sp,val,inv]=[qA[0],qA[1],qA[2]];
+  let recs=[],desc='';
+  if(inv==='ruim'){recs=['recargapay-inter','nubank-ultravioleta'];desc='Para aprovação facilitada, estas são as melhores opções com benefícios reais.';}
+  else if(val==='cripto'){recs=['bipa','binance-card'];desc='Para acumular cripto no dia a dia, estes são os únicos cartões com essa proposta no Brasil.';}
+  else if(val==='milhas'){if(inv==='sim40k')recs=['xp-infinite','brb-infinite','c6-carbon'];else if(inv==='sim25k')recs=['btg-black','c6-carbon','brb-infinite'];else recs=['c6-carbon','inter-black','nubank-ultravioleta'];desc='Para maximizar milhas e benefícios de viagem, estes cartões têm as melhores propostas.';}
+  else if(val==='cashback'){if(inv==='sim40k'||inv==='sim25k')recs=['recargapay-titan','sofisa-black','nubank-ultravioleta'];else recs=['nubank-ultravioleta','inter-win','recargapay-inter'];desc='Para cashback real em dinheiro, sem complicação de pontos ou milhas.';}
+  else if(val==='simplicidade'){recs=['inter-win','nubank-ultravioleta','nomad-infinite'];desc='Cartões com proposta simples, aprovação fácil e benefícios sem letras miúdas.';}
+  else{if(sp==='10k'||inv==='sim40k')recs=['xp-infinite','inter-black','btg-black'];else if(sp==='5k10k'||inv==='sim25k')recs=['c6-carbon','nubank-ultravioleta','inter-black'];else recs=['inter-win','nubank-ultravioleta','sofisa-black'];desc='Com base no seu perfil, estes cartões entregam o melhor custo-benefício.';}
+  document.getElementById('quiz-result-desc').textContent=desc;
+  document.getElementById('result-cards').innerHTML=recs.map(id=>{
+    const c=CARDS.find(x=>x.id===id);
+    return `<div class="result-card"><div class="result-card-dot"></div><div><div class="result-card-title">${c.name}</div><div class="result-card-reason">${c.subtitle} · Anuidade: ${c.anuidade}</div><button class="btn-detail" data-modal="${c.id}" style="margin-top:.65rem;padding:.45rem .8rem;font-size:.7rem;width:auto">Ver detalhes →</button></div></div>`;
+  }).join('');
+  document.getElementById('quiz-result').classList.add('show');
+}
+document.getElementById('btn-restart').onclick=function(){
+  Object.keys(qA).forEach(k=>delete qA[k]);
+  document.getElementById('quiz-result').classList.remove('show');
+  document.querySelectorAll('.quiz-step').forEach((s,i)=>s.classList.toggle('active',i===0));
+  document.querySelectorAll('.quiz-dot').forEach((d,i)=>{d.className='quiz-dot'+(i===0?' active':'');});
+};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// THEME
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let dark=true;
+document.getElementById('theme-btn').addEventListener('click',function(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  this.textContent=dark?'☀️':'🌙';
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// MOBILE MENU
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const ham=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+ham.addEventListener('click',function(){ ham.classList.toggle('open'); mob.classList.toggle('open'); });
+document.querySelectorAll('.mm-link').forEach(a=>a.addEventListener('click',()=>{ ham.classList.remove('open'); mob.classList.remove('open'); }));
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// CURSOR + TILT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+if(window.matchMedia('(pointer:fine)').matches){
+  const cur=document.getElementById('cursor');
+  document.addEventListener('mousemove',e=>{
+    cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px';
+    if(!e.target||!e.target.closest)return;
+    const card=e.target.closest('.card'); if(!card)return;
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-3px)`;
+  });
+  document.addEventListener('mouseover',e=>{
+    if(e.target&&e.target.closest&&e.target.closest('a,button,.card,.filter-pill,.quiz-option,.vs-select'))cur.classList.add('hovering');
+  });
+  document.addEventListener('mouseout',e=>{
+    if(e.target&&e.target.closest&&e.target.closest('a,button,.card,.filter-pill,.quiz-option,.vs-select'))cur.classList.remove('hovering');
+  });
+  document.addEventListener('mouseleave',function(e){
+    if(!e.target||!e.target.closest)return;
+    const card=e.target.closest('.card'); if(card)card.style.transform='';
+  },true);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// PARTICLES
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<26;i++){
+    const p=document.createElement('div'); p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;--dur:${6+Math.random()*10}s;--delay:${-Math.random()*10}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// REVEAL
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function observeReveal(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*55); io.unobserve(e.target); } });
+  },{threshold:.07});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// INIT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+renderCards('all');
+populateVsSelects();
+checkApiKey();
+observeReveal();
+</script>
+</body>
+</html>
