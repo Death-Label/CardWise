@@ -44,8 +44,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .mobile-menu a{color:var(--muted);text-decoration:none;font-size:1rem;font-weight:500;padding:.5rem 0;border-bottom:1px solid var(--border2);}
 @media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
 
-/* HERO */
-#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 5rem;position:relative;overflow:hidden;}
+/* HERO — tela isolada de boas-vindas */
+#hero{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 5rem;overflow:hidden;background:var(--bg);transition:transform 1.15s cubic-bezier(.76,0,.24,1);will-change:transform;}
+#hero.hero-exit{transform:translateY(-100vh);}
+/* block scroll while hero visible */
+body.hero-active{overflow:hidden;}
 .hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(201,168,76,.07) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 15% 80%,rgba(201,168,76,.04) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 85% 70%,rgba(74,144,217,.03) 0%,transparent 60%);transition:opacity .35s;}
 [data-theme="light"] .hero-bg{opacity:.5;}
 .hero-particles{position:absolute;inset:0;pointer-events:none;}
@@ -55,16 +58,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .hero-title{font-size:clamp(2.6rem,8vw,6.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem;animation:fade-in-up .7s .12s ease both;}
 .hero-title em{font-style:italic;color:var(--gold);}
 .hero-subtitle{font-size:clamp(.95rem,2.5vw,1.2rem);color:var(--muted);max-width:520px;margin:0 auto 2.5rem;font-weight:300;animation:fade-in-up .7s .24s ease both;}
-.hero-cta{display:inline-flex;align-items:center;gap:.65rem;background:var(--gold);color:#0a0800;font-family:var(--ff-body);font-size:.875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.9rem 2.25rem;border-radius:100px;text-decoration:none;border:none;transition:transform .2s,box-shadow .2s;box-shadow:0 0 40px rgba(201,168,76,.22);animation:fade-in-up .7s .36s ease both;cursor:pointer;}
-.hero-cta:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(201,168,76,.38);}
+.hero-cta{display:inline-flex;align-items:center;gap:.65rem;background:var(--gold);color:#0a0800;font-family:var(--ff-body);font-size:.875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.9rem 2.25rem;border-radius:100px;text-decoration:none;border:none;transition:transform .2s,box-shadow .2s;box-shadow:0 0 40px rgba(201,168,76,.22);animation:fade-in-up .7s .36s ease both,hero-pulse 2.8s 1.2s ease-in-out infinite;cursor:pointer;}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(201,168,76,.55);animation:fade-in-up .7s .36s ease both;}
+@keyframes hero-pulse{0%,100%{box-shadow:0 0 30px rgba(201,168,76,.22),0 0 0 0 rgba(201,168,76,.28);}50%{box-shadow:0 0 55px rgba(201,168,76,.42),0 0 0 14px rgba(201,168,76,0);}}
 .hero-stats{display:flex;flex-wrap:wrap;gap:2rem 3rem;justify-content:center;margin-top:4rem;animation:fade-in-up .7s .48s ease both;}
 .hero-stat{text-align:center;}
 .hero-stat-num{font-family:var(--ff-display);font-size:1.9rem;font-weight:700;color:var(--gold);}
 .hero-stat-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem;}
-.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--muted);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;animation:fade-in 1s 1s ease both;}
-.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scroll-pulse 2s ease-in-out infinite;}
-@keyframes scroll-pulse{0%,100%{opacity:.3}50%{opacity:1}}
-@media(max-width:768px){.hero-scroll{display:none;}}
 
 /* SECTIONS */
 .section-wrapper{max-width:1400px;margin:0 auto;padding:5rem 1.25rem;}
@@ -273,10 +273,83 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
 @keyframes fade-in{from{opacity:0;}to{opacity:1;}}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RANKING BADGE ─────────────────────────────────── */
+.rank-badge{position:absolute;top:.85rem;left:.85rem;z-index:10;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-family:var(--ff-display);font-size:.78rem;font-weight:900;letter-spacing:-.02em;pointer-events:none;}
+.rank-1{background:linear-gradient(135deg,#FFD700,#FFA500);color:#0a0800;box-shadow:0 2px 14px rgba(255,200,0,.45);}
+.rank-2{background:linear-gradient(135deg,#C0C0C0,#A8A8A8);color:#0a0800;box-shadow:0 2px 10px rgba(180,180,180,.35);}
+.rank-3{background:linear-gradient(135deg,#CD7F32,#A0522D);color:#fff;box-shadow:0 2px 10px rgba(180,100,40,.35);}
+.rank-other{background:rgba(255,255,255,.07);border:1px solid var(--border2);color:var(--muted);}
+.rank-top3 .card-visual{box-shadow:inset 0 0 0 2px rgba(201,168,76,.3);}
+
+/* ── COLLAPSE TOGGLE ───────────────────────────────── */
+.filters-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;justify-content:center;margin-bottom:3.5rem;}
+.filters-wrap .filters{margin-bottom:0;justify-content:center;}
+.sort-rank-btn{display:inline-flex;align-items:center;gap:.38rem;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:var(--ff-body);font-size:.78rem;font-weight:500;letter-spacing:.04em;padding:.45rem 1.1rem;border-radius:100px;transition:all .2s;white-space:nowrap;cursor:pointer;}
+.sort-rank-btn:hover{border-color:var(--gold);color:var(--gold);}
+.sort-rank-btn.active{background:rgba(201,168,76,.12);color:var(--gold);border-color:var(--gold);font-weight:600;}
+.collapse-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding:.75rem 1.1rem;background:var(--surface2);border:1px solid var(--border2);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s;user-select:none;}
+.collapse-bar:hover{border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.04);}
+.collapse-bar-left{display:flex;align-items:center;gap:.65rem;}
+.collapse-bar-label{font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--white);}
+.collapse-count{font-size:.72rem;color:var(--muted);background:var(--surface);border:1px solid var(--border2);padding:.15rem .6rem;border-radius:100px;font-family:var(--ff-mono);}
+.collapse-icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--surface);border:1px solid var(--border2);border-radius:50%;color:var(--gold);transition:transform .5s cubic-bezier(.34,1.56,.64,1),border-color .2s;}
+.collapse-bar:hover .collapse-icon{border-color:var(--gold);}
+.collapse-icon.rotated{transform:rotate(180deg);}
+/* Grid-row approach — works without JS height calculation */
+.cards-collapsible{display:grid;grid-template-rows:1fr;transition:grid-template-rows .52s cubic-bezier(.4,0,.2,1);}
+.cards-collapsible.collapsed{grid-template-rows:0fr;}
+.cards-collapsible-inner{overflow:hidden;transition:opacity .38s ease;}
+.cards-collapsible.collapsed .cards-collapsible-inner{opacity:0;pointer-events:none;}
+
+.music-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--white);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;cursor:pointer;position:relative;}
+.music-btn:hover{border-color:var(--gold);}
+.music-btn.playing{border-color:var(--gold);background:rgba(201,168,76,.12);}
+.music-btn.playing::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(201,168,76,.35);animation:pulse-ring 2s ease-out infinite;}
+.sr-line{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 2.5rem;opacity:0;transition:opacity .5s ease .1s;}
+.sr-line.in{opacity:1;}
+
+
+/* ── CARD REQUIREMENTS ─────────────────────────────── */
+.card-requisito{display:flex;align-items:flex-start;gap:.5rem;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:8px;padding:.55rem .75rem;margin-bottom:.85rem;}
+.card-req-icon{flex-shrink:0;margin-top:.06rem;color:var(--gold);font-size:.72rem;}
+.card-req-body{flex:1;}
+.card-req-label{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem;}
+.card-req-text{font-size:.73rem;color:var(--white);line-height:1.45;}
+[data-theme="light"] .card-requisito{background:rgba(201,168,76,.08);}
+/* ── JAZZ RADIO PLAYER ─────────────────────────────── */
+.radio-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--white);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;cursor:pointer;position:relative;}
+.radio-btn:hover{border-color:var(--gold);}
+.radio-btn.playing{border-color:var(--gold);background:rgba(201,168,76,.12);}
+.radio-btn.playing::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(201,168,76,.35);animation:pulse-ring 2s ease-out infinite;}
+.radio-player{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;width:300px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.25rem;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px var(--border2);transform:translateY(12px) scale(.96);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s ease;}
+.radio-player.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+.radio-visualizer{display:flex;align-items:flex-end;gap:3px;height:32px;margin-bottom:1rem;}
+.radio-bar{width:4px;border-radius:2px;background:var(--gold);opacity:.7;transform-origin:bottom;}
+.radio-bar.active{animation:bar-dance var(--d,0.6s) var(--delay,0s) ease-in-out infinite alternate;}
+@keyframes bar-dance{from{height:4px;opacity:.4;}to{height:var(--h,20px);opacity:1;}}
+.radio-info{margin-bottom:1rem;}
+.radio-station{font-family:var(--ff-display);font-size:.95rem;font-weight:700;margin-bottom:.15rem;}
+.radio-genre{font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:.4rem;}
+.radio-live-dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:live-blink 1.5s ease-in-out infinite;}
+@keyframes live-blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.radio-controls{display:flex;align-items:center;gap:.85rem;}
+.radio-play-btn{width:42px;height:42px;border-radius:50%;background:var(--gold);border:none;color:#0a0800;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,box-shadow .2s;flex-shrink:0;box-shadow:0 4px 18px rgba(201,168,76,.3);}
+.radio-play-btn:hover{transform:scale(1.08);box-shadow:0 6px 24px rgba(201,168,76,.45);}
+.radio-volume-wrap{flex:1;display:flex;align-items:center;gap:.5rem;}
+.radio-vol-icon{font-size:13px;color:var(--muted);}
+.radio-volume{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:var(--border2);border-radius:2px;outline:none;cursor:pointer;}
+.radio-volume::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 6px rgba(201,168,76,.4);}
+.radio-close{position:absolute;top:.7rem;right:.75rem;width:24px;height:24px;background:rgba(255,255,255,.06);border:1px solid var(--border2);color:var(--muted);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;transition:all .2s;}
+.radio-close:hover{background:rgba(255,255,255,.12);color:var(--white);}
+.radio-loading{font-size:.72rem;color:var(--muted);margin-top:.6rem;display:none;animation:fade-in .3s ease;}
+.radio-loading.show{display:block;}
+@media(max-width:480px){.radio-player{right:1rem;bottom:1rem;width:calc(100vw - 2rem);}}
 </style>
 </head>
 <body>
 <div id="cursor"></div>
+
 
 <nav>
   <a class="nav-logo" href="#">CardWise</a>
@@ -285,6 +358,7 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
       <a href="#cards">Cartões</a><a href="#vs-section">Comparar</a><a href="#quiz-section">Quiz</a>
     </div>
     <button class="theme-btn" id="theme-btn" title="Alternar tema">☀️</button>
+    <button class="music-btn" id="music-btn" title="Tocar música">♪</button>
     <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -304,16 +378,15 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
   </div>
   <h1 class="hero-title">Chega de<br><em>cartão ruim.</em><br>Você merece mais.</h1>
   <p class="hero-subtitle">Comparamos os melhores cartões do Brasil com honestidade total — benefícios, armadilhas e tudo que os bancos escondem.</p>
-  <a href="#cards" class="hero-cta">
+  <button class="hero-cta" id="hero-cta-btn">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
     Ver os melhores cartões
-  </a>
+  </button>
   <div class="hero-stats">
     <div class="hero-stat"><div class="hero-stat-num">14</div><div class="hero-stat-label">Cartões analisados</div></div>
     <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Independente</div></div>
     <div class="hero-stat"><div class="hero-stat-num">0</div><div class="hero-stat-label">Patrocinadores</div></div>
   </div>
-  <div class="hero-scroll"><div class="scroll-line"></div>rolar</div>
 </section>
 <div class="divider"></div>
 
@@ -325,17 +398,33 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
       <h2 class="section-title">Os melhores do mercado</h2>
       <p class="section-sub">Benefícios reais e pontos negativos com igual destaque.</p>
     </div>
-    <div class="filters reveal" id="filters">
-      <button class="filter-pill active" data-filter="all">Todos</button>
-      <button class="filter-pill" data-filter="semanuidade">Sem Anuidade</button>
-      <button class="filter-pill" data-filter="cashback">Cashback</button>
-      <button class="filter-pill" data-filter="milhas">Milhas</button>
-      <button class="filter-pill" data-filter="black">Black Acessível</button>
-      <button class="filter-pill" data-filter="investidores">Investidores</button>
-      <button class="filter-pill" data-filter="internacional">Internacional</button>
-      <button class="filter-pill" data-filter="cripto">Cripto</button>
+    <div class="filters-wrap reveal" id="filters-wrap">
+      <div class="filters" id="filters">
+        <button class="filter-pill active" data-filter="ranking">⭐ Ranking</button>
+        <button class="filter-pill" data-filter="semanuidade">Sem Anuidade</button>
+        <button class="filter-pill" data-filter="cashback">Cashback</button>
+        <button class="filter-pill" data-filter="milhas">Milhas</button>
+        <button class="filter-pill" data-filter="black">Black Acessível</button>
+        <button class="filter-pill" data-filter="investidores">Investidores</button>
+        <button class="filter-pill" data-filter="internacional">Internacional</button>
+        <button class="filter-pill" data-filter="cripto">Cripto</button>
+      </div>
     </div>
-    <div class="card-grid" id="card-grid"></div>
+    <div class="collapse-bar reveal" id="collapse-bar" role="button" aria-expanded="true" aria-controls="cards-collapsible">
+      <div class="collapse-bar-left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="collapse-bar-label" id="collapse-label">Exibindo cartões</span>
+        <span class="collapse-count" id="collapse-count">14 cartões</span>
+      </div>
+      <div class="collapse-icon" id="collapse-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+    </div>
+    <div class="cards-collapsible" id="cards-collapsible">
+      <div class="cards-collapsible-inner">
+        <div class="card-grid" id="card-grid"></div>
+      </div>
+    </div>
   </div>
 </section>
 <div class="divider"></div>
@@ -423,10 +512,10 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
     <div class="section-header reveal">
       <div class="section-eyebrow">Recomendação Personalizada</div>
       <h2 class="section-title">Qual cartão é para você?</h2>
-      <p class="section-sub">3 perguntas. Sem enrolação.</p>
+      <p class="section-sub">5 perguntas. Resultado personalizado.</p>
     </div>
     <div class="quiz-progress reveal">
-      <div class="quiz-dot active"></div><div class="quiz-dot"></div><div class="quiz-dot"></div>
+      <div class="quiz-dot active"></div><div class="quiz-dot"></div><div class="quiz-dot"></div><div class="quiz-dot"></div><div class="quiz-dot"></div>
     </div>
     <div class="quiz-step active reveal" id="step-0">
       <h3 class="quiz-question">Qual seu gasto médio no cartão por mês?</h3>
@@ -439,7 +528,7 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
       </div>
     </div>
     <div class="quiz-step" id="step-1">
-      <h3 class="quiz-question">O que você mais valoriza?</h3>
+      <h3 class="quiz-question">O que você mais valoriza num cartão?</h3>
       <p class="quiz-desc">Seja honesto — isso define tudo.</p>
       <div class="quiz-options">
         <button class="quiz-option" data-step="1" data-val="cashback"><strong>Dinheiro de volta</strong><span>Cashback direto na fatura</span></button>
@@ -449,13 +538,33 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
       </div>
     </div>
     <div class="quiz-step" id="step-2">
-      <h3 class="quiz-question">Você tem reserva financeira para investir?</h3>
-      <p class="quiz-desc">Alguns dos melhores cartões exigem investimentos mínimos.</p>
+      <h3 class="quiz-question">Você viaja de avião com que frequência?</h3>
+      <p class="quiz-desc">Isso muda completamente quais benefícios fazem sentido para você.</p>
       <div class="quiz-options">
-        <button class="quiz-option" data-step="2" data-val="nao"><strong>Não, quero zero burocracia</strong><span>Aprovação simples</span></button>
-        <button class="quiz-option" data-step="2" data-val="sim25k"><strong>Sim, tenho R$ 25k+</strong><span>Posso mover dinheiro se valer</span></button>
-        <button class="quiz-option" data-step="2" data-val="sim40k"><strong>Sim, tenho R$ 40k+</strong><span>Quero o melhor disponível</span></button>
-        <button class="quiz-option" data-step="2" data-val="ruim"><strong>Score baixo / negativado</strong><span>Preciso de opção sem análise</span></button>
+        <button class="quiz-option" data-step="2" data-val="viaja-muito"><strong>4+ vezes ao ano</strong><span>Viajante frequente — lounge e milhas são essenciais</span></button>
+        <button class="quiz-option" data-step="2" data-val="viaja-medio"><strong>1 a 3 vezes ao ano</strong><span>Viagem ocasional — gosto de benefícios quando aparecem</span></button>
+        <button class="quiz-option" data-step="2" data-val="viaja-pouco"><strong>Raramente ou nunca</strong><span>Foco total no dia a dia — viagem não é prioridade</span></button>
+        <button class="quiz-option" data-step="2" data-val="viaja-inter"><strong>Viajo muito ao exterior</strong><span>Compras internacionais e IOF pesam bastante</span></button>
+      </div>
+    </div>
+    <div class="quiz-step" id="step-3">
+      <h3 class="quiz-question">Você tem reserva financeira para investir?</h3>
+      <p class="quiz-desc">Alguns dos melhores cartões exigem investimentos mínimos no banco emissor.</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-step="3" data-val="nao"><strong>Não, quero zero burocracia</strong><span>Aprovação simples, sem exigências</span></button>
+        <button class="quiz-option" data-step="3" data-val="sim25k"><strong>Sim, tenho R$ 25k+</strong><span>Posso mover dinheiro se valer a pena</span></button>
+        <button class="quiz-option" data-step="3" data-val="sim40k"><strong>Sim, tenho R$ 40k+</strong><span>Quero acesso ao melhor disponível</span></button>
+        <button class="quiz-option" data-step="3" data-val="ruim"><strong>Score baixo / negativado</strong><span>Preciso de opção sem análise de crédito</span></button>
+      </div>
+    </div>
+    <div class="quiz-step" id="step-4">
+      <h3 class="quiz-question">Como você prefere resgatar seus benefícios?</h3>
+      <p class="quiz-desc">O jeito que você usa define qual programa entrega mais valor real.</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-step="4" data-val="resgate-fatura"><strong>Abater na fatura</strong><span>Quero ver o desconto direto, sem complicação</span></button>
+        <button class="quiz-option" data-step="4" data-val="resgate-milhas"><strong>Transferir para milhas</strong><span>Acumulo para voar em classe executiva ou business</span></button>
+        <button class="quiz-option" data-step="4" data-val="resgate-produto"><strong>Trocar por produtos</strong><span>Catálogo de prêmios ou experiências</span></button>
+        <button class="quiz-option" data-step="4" data-val="resgate-cripto"><strong>Converter em cripto</strong><span>Prefiro acumular em ativos digitais</span></button>
       </div>
     </div>
     <div id="quiz-result">
@@ -482,23 +591,105 @@ footer{padding:3rem 1.5rem;text-align:center;border-top:1px solid var(--border2)
   </div>
 </div>
 
+<div id="music-player" class="radio-player" role="complementary" aria-label="Music Player">
+  <button class="radio-close" id="music-close-btn" title="Fechar">✕</button>
+  <div class="radio-visualizer" id="radio-visualizer"><!-- bars injected --></div>
+  <div class="radio-info">
+    <div class="radio-station">CardWise · Soundtrack</div>
+    <div class="radio-genre"><span class="radio-live-dot"></span>Jazz · Lounge · Instrumental</div>
+  </div>
+  <div class="radio-controls">
+    <button class="radio-play-btn" id="music-play-btn" title="Play/Pause">▶</button>
+    <div class="radio-volume-wrap">
+      <span class="radio-vol-icon">🔈</span>
+      <input type="range" class="radio-volume" id="music-volume" min="0" max="1" step="0.02" value="0.5">
+    </div>
+  </div>
+</div>
+<audio id="music-audio" preload="none" src="https://raw.githubusercontent.com/Death-Label/CardWise/main/t5.mp3" loop></audio>
+
 <script>
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// CARD DATA (atualizado março 2026)
+// MUSIC PLAYER
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const musicAudio=document.getElementById('music-audio');
+const musicBtn=document.getElementById('music-btn');
+const musicPlayer=document.getElementById('music-player');
+const musicPlayBtn=document.getElementById('music-play-btn');
+const musicCloseBtn=document.getElementById('music-close-btn');
+const musicVolume=document.getElementById('music-volume');
+const radioViz=document.getElementById('radio-visualizer');
+let musicPlaying=false;
+
+musicAudio.volume=0.5;
+
+// Build visualizer bars
+(function(){
+  const heights=[8,14,20,26,22,16,10,18,24,28,20,12,8,16,22,28,18,10];
+  const delays=[0,.1,.2,.05,.15,.25,.08,.18,.3,.04,.22,.12,.35,.07,.17,.28,.03,.2];
+  heights.forEach((h,i)=>{
+    const b=document.createElement('div');
+    b.className='radio-bar';
+    b.style.cssText=`height:4px;--h:${h}px;--d:${.4+Math.random()*.5}s;--delay:${delays[i%delays.length]}s;`;
+    radioViz.appendChild(b);
+  });
+})();
+
+function setVisualizerActive(on){
+  radioViz.querySelectorAll('.radio-bar').forEach(b=>b.classList.toggle('active',on));
+}
+
+function startMusicAuto(){
+  if(musicPlaying)return;
+  musicAudio.play().then(()=>{
+    musicPlaying=true;
+    musicPlayBtn.innerHTML='⏸';
+    musicBtn.classList.add('playing');
+    setVisualizerActive(true);
+  }).catch(()=>{});
+}
+
+musicBtn.addEventListener('click',()=>musicPlayer.classList.toggle('open'));
+musicCloseBtn.addEventListener('click',()=>musicPlayer.classList.remove('open'));
+
+musicPlayBtn.addEventListener('click',function(){
+  if(!musicPlaying){
+    musicAudio.play().then(()=>{
+      musicPlaying=true;
+      musicPlayBtn.innerHTML='⏸';
+      musicBtn.classList.add('playing');
+      setVisualizerActive(true);
+    }).catch(()=>{});
+  } else {
+    musicAudio.pause();
+    musicPlaying=false;
+    musicPlayBtn.innerHTML='▶';
+    musicBtn.classList.remove('playing');
+    setVisualizerActive(false);
+  }
+});
+
+musicVolume.addEventListener('input',function(){
+  musicAudio.volume=parseFloat(this.value);
+  document.querySelector('.radio-vol-icon').textContent=this.value>0.5?'🔊':this.value>0?'🔈':'🔇';
+});
+
+</script>
+<script>
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const CARDS=[
-  {id:'inter-win',name:'Inter Win',subtitle:'Mastercard Black',categories:['semanuidade','black'],
+  {id:'inter-win',name:'Inter Mastercard Black',subtitle:'Mastercard Black',categories:['semanuidade','black'],
    badges:[{label:'Sem Anuidade',cls:'badge-semanuidade'},{label:'Black',cls:'badge-black'}],
-   anuidade:'Grátis',anuidade_cond:'Sem requisito mínimo',type:'credito',
+   anuidade:'Grátis',anuidade_cond:'Análise de crédito — sem gasto mínimo ou investimento obrigatório',type:'credito',
    visual:'linear-gradient(135deg,#FF6E35 0%,#C84B11 50%,#6B2005 100%)',brand:'Mastercard',
    pros:['1% cashback em todas as compras','2 acessos/ano a salas VIP','Benefícios Mastercard Black sem anuidade'],
    cons:['Cashback tem teto mensal','Exige conta ativa no Inter'],
    scores:{cashback:70,viagem:55,custo:90,acesso:95,atendimento:78},
-   vsData:{anuidade:'Grátis',isenção:'Sem requisito',cashback:'1% em todas as compras',vip:'2 acessos/ano',milhas:'Não tem programa',acesso:'Fácil (banco digital)'},
-   detail:{fees:{anuidade:'Grátis',iof:'6,38%',juros:'~17,9%/mês'},
-    benefits:['1% cashback em todas as compras','2 acessos/ano a salas VIP','Seguro viagem incluído','Mastercard Black benefits','App Inter com gestão completa'],
-    ideal:'Quem quer Black gratuito sem complicação. Ótimo como principal para gastos até R$3k/mês.',
-    notIdeal:'Quem prioriza milhas aéreas. Para heavy users de viagem, outros entregam mais.'}},
+   vsData:{anuidade:'Grátis',isenção:'Sem requisito de gasto ou investimento',cashback:'1% em todas as compras',vip:'2 acessos/ano',milhas:'Não tem programa',acesso:'Fácil (banco digital — análise de crédito padrão)'},
+   detail:{fees:{anuidade:'Grátis (sem condições de gasto ou investimento)',iof:'6,38%',juros:'~17,9%/mês'},
+    benefits:['1% cashback em todas as compras','2 acessos/ano a salas VIP','Seguro viagem incluído','Mastercard Black benefits completos','App Inter com gestão completa e cartão virtual'],
+    ideal:'Quem quer um Mastercard Black gratuito sem exigência de fatura mínima ou investimento obrigatório. O mais acessível da lista — basta ter conta no Inter e passar na análise de crédito.',
+    notIdeal:'Quem prioriza milhas aéreas ou salas VIP ilimitadas — para isso, Inter Prime, XP Infinite ou BTG Black entregam mais.'}},
 
   {id:'nubank-ultravioleta',name:'Nubank Ultravioleta',subtitle:'Mastercard Black',categories:['black','cashback'],
    badges:[{label:'Black Acessível',cls:'badge-black'},{label:'Cashback',cls:'badge-cashback'}],
@@ -507,7 +698,7 @@ const CARDS=[
    pros:['1,25% cashback ou 2,2 pts/USD em compras','4 acessos Priority Pass + Lounge GRU ilimitado','IOF zerado em compras internacionais (reembolsado)'],
    cons:['Isenção exige R$8k/mês na fatura (antes era R$5k)','Anuidade subiu para R$89/mês para novos clientes'],
    scores:{cashback:78,viagem:72,custo:68,acesso:75,atendimento:90},
-   vsData:{anuidade:'R$89/mês',isenção:'Fatura ≥ R$8k ou R$50k investidos',cashback:'1,25% cash ou 2,2 pts/USD',vip:'4x Priority Pass + Lounge GRU ilimitado',milhas:'LATAM Pass, Smiles, Azul',acesso:'Análise de crédito (convite)'},
+   vsData:{anuidade:'R$89/mês',isenção:'Fatura ≥ R$8k ou R$50k investidos',cashback:'1,25% cash ou 2,2 pts/USD',vip:'4x Priority Pass + Lounge GRU ilimitado',milhas:'LATAM Pass, Smiles, Azul',acesso:'Sem renda mínima declarada — análise de crédito automática. Convite pelo app quando elegível'},
    detail:{fees:{anuidade:'R$89/mês (isento com fatura ≥ R$8k ou R$50k investidos)',iof:'Zerado em compras internacionais (reembolsado)',juros:'~15,9%/mês'},
     benefits:['1,25% cashback ou 2,2 pontos/dólar em todas as compras','9 pontos/dólar ou 5% cashback no Nu Viagens','4 acessos Priority Pass + Lounge GRU ilimitado','IOF zerado em compras internacionais','eSIM 10GB/ano gratuito em 150+ países','Milhas LATAM Pass, Smiles e Azul Fidelidade','Conta global com spread zero (40+ moedas)','Seguro viagem, proteção de compras, concierge'],
     ideal:'Quem gasta entre R$5k–12k/mês e quer cashback real + benefícios de viagem. O IOF zero e o eSIM grátis são diferenciais que a maioria não contabiliza.',
@@ -522,48 +713,49 @@ const CARDS=[
    scores:{cashback:52,viagem:82,custo:62,acesso:70,atendimento:68},
    vsData:{anuidade:'R$98/mês',isenção:'Fatura ≥ R$8k ou R$50k em renda fixa no C6',cashback:'Até 1,7% (via pontos)',vip:'4 acessos/ano (DragonPass + W Premium)',milhas:'LATAM Pass, Smiles, TudoAzul, TAP',acesso:'Análise de crédito'},
    detail:{fees:{anuidade:'R$98/mês (isento com fatura ≥ R$8k ou R$50k em renda fixa no C6)',iof:'6,38%',juros:'~16,5%/mês'},
-    benefits:['2,5 pts/USD base (até 3,5 pts/USD com investimentos)','Pontos Átomos nunca expiram','4 acessos/ano: DragonPass + W Premium (1.200+ salas)','Sala Mastercard Black Guarulhos (com gasto de R$15k em 3 meses)','VIP ilimitado para quem gasta R$20k/mês ou R$1M+ investido','Seguro viagem, aluguel de carro, concierge','Até 10 cartões adicionais sem custo','Tags de pedágio e estacionamento (4 unidades)'],
+    benefits:['2,5 pts/USD base (até 3,5 pts/USD com investimentos)','Pontos Átomos nunca expiram','4 acessos/ano: DragonPass + W Premium (1.200+ salas)','Sala Mastercard Black Guarulhos (com gasto de R$15k em 3 meses)','4 acessos VIP incluídos para quem atinge R$8k/mês na fatura','Seguro viagem, aluguel de carro, concierge','Até 10 cartões adicionais sem custo','Tags de pedágio e estacionamento (4 unidades)'],
     ideal:'Viajantes que gastam acima de R$8k/mês e querem o melhor programa de pontos da categoria acessível. Pontos sem validade são um diferencial real.',
     notIdeal:'Quem espera salas VIP ilimitadas sem gastar R$20k/mês — não é isso que o cartão oferece. Também é caro se não atingir o mínimo para isenção.'}},
 
-  {id:'inter-black',name:'Inter Black',subtitle:'Mastercard Black',categories:['black','semanuidade','investidores'],
+  {id:'inter-black',name:'Inter Prime',subtitle:'Mastercard Black',categories:['black','semanuidade','investidores'],
    badges:[{label:'Black',cls:'badge-black'},{label:'Sem Anuidade',cls:'badge-semanuidade'}],
-   anuidade:'Grátis',anuidade_cond:'Fatura ≥ R$ 10.000 ou investimentos no Inter',type:'credito',
+   anuidade:'Grátis',anuidade_cond:'Investimentos ≥ R$ 250.000 no Inter OU fatura ≥ R$ 7.000/mês',type:'credito',
    visual:'linear-gradient(135deg,#C84B11 0%,#7A2A05 60%,#3D1200 100%)',brand:'Mastercard',
    pros:['Salas VIP ilimitadas','Cashback em compras','Sem anuidade para quem se qualifica'],
    cons:['Fatura mínima de R$10k inacessível para muitos','Win entrega benefícios similares para quem gasta menos'],
    scores:{cashback:75,viagem:80,custo:85,acesso:55,atendimento:78},
-   vsData:{anuidade:'Grátis',isenção:'Fatura ≥ R$10k ou investimentos no Inter',cashback:'Cashback em todas as compras',vip:'Salas VIP ilimitadas',milhas:'Não especificado',acesso:'Análise de crédito'},
-   detail:{fees:{anuidade:'Grátis (fatura ≥ R$10k ou investimentos)',iof:'6,38%',juros:'~17,9%/mês'},
-    benefits:['Salas VIP ilimitadas','Cashback em compras','Seguro viagem premium','Mastercard Black benefits','Atendimento Black prioritário'],
-    ideal:'Clientes Inter que gastam acima de R$10k/mês ou têm investimentos no banco. Melhor Black gratuito para heavy users.',
-    notIdeal:'Quem não atinge R$10k/mês — o Inter Win já entrega benefícios similares.'}},
+   vsData:{anuidade:'Grátis',isenção:'R$250k investidos no Inter OU fatura ≥ R$7k/mês',cashback:'Cashback em todas as compras',vip:'Salas VIP ilimitadas',milhas:'Azul Fidelidade e Smiles',acesso:'R$250k investidos OU fatura ≥ R$7k/mês'},
+   detail:{fees:{anuidade:'Grátis (R$250k investidos no Inter OU fatura ≥ R$7k/mês nas últimas 4 faturas)',iof:'6,38%',juros:'~17,9%/mês'},
+    benefits:['Salas VIP ilimitadas via LoungeKey','Cashback e programa de pontos Loop','Seguro viagem premium','Mastercard Black benefits completos','Atendimento Inter Prime prioritário','Acesso a salas exclusivas Inter nos aeroportos de GRU e CWB'],
+    ideal:'Clientes Inter que gastam R$7k+/mês no cartão ou têm R$250k investidos no banco. Renomeado de Inter Black para Inter Prime em maio de 2025 — mesmos benefícios, critérios atualizados.',
+    notIdeal:'Quem não atinge os requisitos — o Inter Mastercard Black básico já é uma boa alternativa gratuita sem exigências de volume.'}},
 
   {id:'xp-infinite',name:'XP Visa Infinite',subtitle:'Visa Infinite',categories:['investidores','milhas'],
    badges:[{label:'Investidores',cls:'badge-gold'},{label:'Milhas',cls:'badge-milhas'}],
-   anuidade:'Grátis',anuidade_cond:'Com investimentos ≥ R$ 40.000 na XP',type:'credito',
+   anuidade:'Grátis',anuidade_cond:'Investimentos ≥ R$ 50.000 na XP (versão completa Infinite) · Versão ONE: a partir de R$ 5.000',type:'credito',
    visual:'linear-gradient(135deg,#1A1A2E 0%,#16213E 55%,#0F3460 100%)',brand:'Visa',
-   pros:['Salas VIP ilimitadas','Seguro viagem premium para família','Atendimento dedicado Visa Infinite'],
-   cons:['Exige R$40k investidos na XP','Limitado a clientes XP Investimentos'],
-   scores:{cashback:55,viagem:85,custo:78,acesso:45,atendimento:82},
-   vsData:{anuidade:'Grátis',isenção:'R$40k investidos na XP',cashback:'Pontos Visa',vip:'Salas VIP ilimitadas',milhas:'Programas Visa',acesso:'Clientes XP com investimentos'},
-   detail:{fees:{anuidade:'Grátis (investimentos ≥ R$40k na XP)',iof:'6,38%',juros:'~16,9%/mês'},
-    benefits:['Salas VIP ilimitadas worldwide','Programa de pontos Visa','Seguro viagem completo para família','Atendimento Visa Infinite dedicado','Benefícios em hotéis e restaurantes premium'],
-    ideal:'Investidor que já usa ou quer migrar para a XP. Com R$40k lá, é uma das melhores escolhas disponíveis.',
-    notIdeal:'Quem não quer investir na XP. O ecossistema fechado é um limitante real.'}},
+   pros:['Salas VIP ilimitadas worldwide','Seguro viagem premium para família inteira','2,2 pts/USD transferíveis para LATAM, Smiles e TudoAzul'],
+   cons:['Exige R$40k investidos na XP','Ecossistema fechado — pouco útil fora da XP'],
+   scores:{cashback:55,viagem:88,custo:82,acesso:42,atendimento:85},
+   vsData:{anuidade:'Grátis',isenção:'R$50k+ investidos na XP (Infinite) · R$5k (ONE)',cashback:'2,2 pts/USD (Pontos Visa)',vip:'Salas VIP ilimitadas worldwide',milhas:'LATAM Pass, Smiles, TudoAzul',acesso:'Clientes XP com R$40k+ investidos'},
+   detail:{fees:{anuidade:'Grátis (R$50k+ investidos para Infinite completo · R$5k para versão ONE)',iof:'6,38%',juros:'~16,9%/mês'},
+    benefits:['Salas VIP ilimitadas em todo o mundo','2,2 pontos por dólar gasto','Transferência para LATAM Pass, Smiles e TudoAzul','Seguro viagem completo para titular e família','Atendimento Visa Infinite dedicado 24h','Concierge e benefícios em hotéis parceiros'],
+    ideal:'Investidor que já usa ou planeja migrar para a XP Investimentos. Com R$40k alocados, o custo-benefício é um dos melhores do mercado — o cartão não custa nada e entrega benefícios de Infinite completo.',
+    notIdeal:'Quem não investe na XP. Toda a proposta de valor está atrelada ao ecossistema da corretora.'}},
 
   {id:'btg-black',name:'BTG+ Black',subtitle:'Mastercard Black',categories:['investidores','black'],
    badges:[{label:'Investidores',cls:'badge-gold'},{label:'Black',cls:'badge-black'}],
-   anuidade:'Grátis',anuidade_cond:'Com investimentos ≥ R$ 25.000 no BTG',type:'credito',
+   anuidade:'A partir de R$ 30/mês',anuidade_cond:'Renda ≥ R$ 15.000/mês OU investimentos ≥ R$ 30.000 no BTG · Mensalidade modular — você escolhe e paga só pelo que usar',type:'credito',
    visual:'linear-gradient(135deg,#0D0D0D 0%,#1A1A1A 50%,#0A2A1A 100%)',brand:'Mastercard',
-   pros:['Salas VIP incluídas','Menor barreira de entrada (R$25k)','Ecossistema BTG completo'],
-   cons:['Ecossistema fechado no BTG','Menos benefícios de viagem que o C6 Carbon'],
-   scores:{cashback:55,viagem:72,custo:80,acesso:55,atendimento:75},
-   vsData:{anuidade:'Grátis',isenção:'R$25k investidos no BTG',cashback:'Pontos BTG',vip:'Salas VIP incluídas',milhas:'Programas BTG',acesso:'Clientes BTG com investimentos'},
-   detail:{fees:{anuidade:'Grátis (investimentos ≥ R$25k no BTG)',iof:'6,38%',juros:'~16,5%/mês'},
-    benefits:['Salas VIP incluídas','Programa de pontos BTG','Mastercard Black benefits','Atendimento especializado','Integração total com conta e investimentos BTG'],
-    ideal:'Quem investe no BTG. Barreira menor que o XP (R$25k vs R$40k) para um perfil mais amplo.',
-    notIdeal:'Quem não pretende usar o BTG. A exigência de R$25k investidos é inviável fora do ecossistema.'}},
+   pros:['Salas VIP incluídas via Mastercard Airport Experiences','Programa de pontos BTG integrado','Menor barreira entre os cartões premium — R$25k']  ,
+   cons:['Pontos só transferíveis dentro do ecossistema BTG','App e suporte ainda amadurecendo'],
+   scores:{cashback:52,viagem:74,custo:82,acesso:58,atendimento:75},
+   vsData:{anuidade:'Modular (a partir de R$30/mês)',isenção:'R$30k investidos OU renda ≥ R$15k',cashback:'1% cashback OU 2,2 pts/USD (módulo adicional)',vip:'4 acessos/ano LoungeKey (módulo adicional)',milhas:'Programa BTG (LATAM, Smiles, etc.)',acesso:'Renda ≥ R$15k OU R$30k investidos no BTG'},
+   detail:{fees:{anuidade:'Modular: R$30 base + módulos extras (pontos, VIP, IOF especial). Isenção com R$30k investidos ou renda ≥ R$15k',iof:'6,38%',juros:'~16,5%/mês'},
+    benefits:['Salas VIP via Mastercard Airport Experiences','Programa de pontos BTG com transferência para milhas','Mastercard Black benefits completos','Atendimento especializado BTG','Integração total com conta corrente e investimentos BTG','Seguro de viagem internacional'],
+    ideal:'Quem já investe ou quer começar no BTG Pactual. Com R$25k — a menor barreira entre os grandes cartões premium — você acessa um Mastercard Black completo sem pagar anuidade.',
+    notIdeal:'Quem não quer usar o BTG como banco principal. A exigência de investimentos no BTG é inegociável.'}},
+
 
   {id:'recargapay-titan',name:'RecargaPay Titan',subtitle:'Mastercard Black',categories:['cashback','black','investidores'],
    badges:[{label:'Cashback Líder',cls:'badge-cashback'},{label:'Black',cls:'badge-black'}],
@@ -580,7 +772,7 @@ const CARDS=[
 
   {id:'sofisa-black',name:'Sofisa Direto Black',subtitle:'Mastercard Black',categories:['cashback','semanuidade'],
    badges:[{label:'Cashback',cls:'badge-cashback'},{label:'Sem Anuidade',cls:'badge-semanuidade'}],
-   anuidade:'Grátis',anuidade_cond:'Com R$ 20.000 investidos no Sofisa',type:'credito',
+   anuidade:'Grátis',anuidade_cond:'Investimentos ≥ R$ 20.000 no Sofisa Direto (CDB, LCI ou LCA)',type:'credito',
    visual:'linear-gradient(135deg,#1B4332 0%,#2D6A4F 50%,#40916C 100%)',brand:'Mastercard',
    pros:['5% cashback em restaurantes e delivery','1% cashback nas demais compras','Acesso a salas VIP em Guarulhos'],
    cons:['Cashback premium restrito a restaurantes','Salas VIP só em Guarulhos'],
@@ -591,18 +783,6 @@ const CARDS=[
     ideal:'Quem frequenta restaurantes com regularidade e tem reserva de R$20k. O cashback de 5% em restaurantes é dos melhores do país.',
     notIdeal:'Quem quase não vai a restaurantes. Fora dessa categoria o 1% é mediano.'}},
 
-  {id:'brb-infinite',name:'BRB Visa Infinite',subtitle:'Visa Infinite',categories:['milhas','black'],
-   badges:[{label:'Milhas',cls:'badge-milhas'},{label:'Black',cls:'badge-black'}],
-   anuidade:'Isenta para correntistas',anuidade_cond:'Banco regional de Brasília',type:'credito',
-   visual:'linear-gradient(135deg,#1A237E 0%,#283593 50%,#3F51B5 100%)',brand:'Visa',
-   pros:['5 pts/USD no Brasil · 7 pts/USD exterior','Priority Pass ilimitado + 3 acompanhantes','Melhor custo-benefício em milhas do mercado'],
-   cons:['Banco regional — difícil acesso fora do DF','Menos reconhecido nacionalmente'],
-   scores:{cashback:40,viagem:95,custo:88,acesso:35,atendimento:65},
-   vsData:{anuidade:'Isenta para correntistas',isenção:'Relacionamento BRB',cashback:'Não é foco',vip:'Priority Pass ilimitado (titular + 3 acomp.)',milhas:'5 pts/USD Brasil · 7 pts/USD exterior',acesso:'Correntistas BRB (DF e região)'},
-   detail:{fees:{anuidade:'Isenta para correntistas BRB',iof:'6,38%',juros:'~16,9%/mês'},
-    benefits:['5 pontos por dólar no Brasil','7 pontos por dólar no exterior','Priority Pass ilimitado para titular + 3 acompanhantes','Seguro viagem completo','Transferência de pontos para programas parceiros'],
-    ideal:'Viajante frequente que mora no DF ou tem acesso ao BRB. A combinação de pontos + Priority Pass ilimitado para acompanhantes é raridade.',
-    notIdeal:'Quem não mora no DF e não tem acesso ao BRB. Banco regional é o principal obstáculo.'}},
 
   {id:'nomad-infinite',name:'Nomad Explorer',subtitle:'Visa Infinite',categories:['internacional','semanuidade'],
    badges:[{label:'Internacional',cls:'badge-milhas'},{label:'Sem Anuidade',cls:'badge-semanuidade'}],
@@ -617,18 +797,6 @@ const CARDS=[
     ideal:'Quem viaja frequentemente ao exterior ou compra em sites internacionais. A eliminação do IOF (6,38%) gera economia real.',
     notIdeal:'Quem usa o cartão majoritariamente no Brasil — outros entregam mais valor doméstico.'}},
 
-  {id:'bb-altus',name:'BB Altus Visa',subtitle:'Visa Infinite',categories:['internacional','black','milhas'],
-   badges:[{label:'Novidade 2026',cls:'badge-gold'},{label:'Internacional',cls:'badge-milhas'}],
-   anuidade:'Consultar',anuidade_cond:'Correntistas BB (lançado nov/2025)',type:'credito',
-   visual:'linear-gradient(135deg,#003F7D 0%,#00285A 60%,#001A3D 100%)',brand:'Visa',
-   pros:['Salas VIP ilimitadas','IOF zero em compras internacionais','Benefícios Visa Infinite premium'],
-   cons:['Exclusivo para correntistas BB','Detalhes ainda sendo consolidados (lançamento recente)'],
-   scores:{cashback:55,viagem:90,custo:75,acesso:45,atendimento:72},
-   vsData:{anuidade:'Consultar (BB)',isenção:'Relacionamento BB',cashback:'Pontos BB',vip:'Salas VIP ilimitadas',milhas:'Programa BB',acesso:'Correntistas BB'},
-   detail:{fees:{anuidade:'Consultar no BB (lançamento nov/2025)',iof:'0% internacionais',juros:'~17%/mês'},
-    benefits:['Salas VIP ilimitadas worldwide','IOF zero em compras internacionais','Benefícios Visa Infinite completos','Integração com conta BB','Seguro viagem robusto'],
-    ideal:'Correntista do BB que viaja com frequência. IOF zero + salas VIP ilimitadas é combinação poderosa.',
-    notIdeal:'Quem não é correntista do BB. Produto ainda em rollout inicial.'}},
 
   {id:'recargapay-inter',name:'RecargaPay Internacional',subtitle:'Mastercard',categories:['internacional','semanuidade'],
    badges:[{label:'Sem Análise de Crédito',cls:'badge-inter'},{label:'Internacional',cls:'badge-milhas'}],
@@ -670,6 +838,32 @@ const CARDS=[
     benefits:['Até 2% cashback em criptomoedas','Suporte a +10 criptos (BTC, ETH, SOL, BNB, USDT…)','150+ milhões de estabelecimentos Mastercard','Conversão automática de cripto no ato da compra','Relançado out/2025 para todos os brasileiros'],
     ideal:'Usuário ativo da Binance que quer gastar cripto sem conversão manual.',
     notIdeal:'Quem não usa cripto — sendo pré-pago, não gera histórico de crédito.'}},
+
+  {id:'itau-personnalite',name:'Itaú Personnalité Visa Infinite',subtitle:'Visa Infinite',categories:['black','milhas','internacional'],
+   badges:[{label:'Banco Tradicional',cls:'badge-black'},{label:'Milhas',cls:'badge-milhas'}],
+   anuidade:'R$ 1.056/ano',anuidade_cond:'Requer conta Personnalité: renda ≥ R$ 15.000/mês OU R$ 250.000 investidos · Isenção com fatura ≥ R$ 10.000/mês ou R$ 50.000 investidos',type:'credito',
+   visual:'linear-gradient(135deg,#2C1654 0%,#1A0A33 55%,#0D0520 100%)',brand:'Visa',
+   pros:['2,2 pts/USD — transferência para LATAM, Smiles, TudoAzul e Multiplus','LoungeKey: acesso a mais de 1.300 salas VIP no mundo','Seguro viagem e assistência global do Itaú Personnalité'],
+   cons:['Isenção exige R$10k/mês na fatura — alto para o brasileiro médio','Precisa ser correntista Personnalité (renda ou patrimônio mínimos)'],
+   scores:{cashback:50,viagem:84,custo:70,acesso:60,atendimento:88},
+   vsData:{anuidade:'R$1.056/ano',isenção:'Fatura ≥ R$10k/mês OU R$50k investidos',cashback:'2 pts/USD nacional · 3 pts/USD internacional',vip:'2 acessos/ano DragonPass (Visa Airport Companion)',milhas:'LATAM Pass, Smiles, TudoAzul, TAP Miles&Go',acesso:'Conta Personnalité — renda ≥ R$15k OU R$250k investidos'},
+   detail:{fees:{anuidade:'R$1.056/ano (12x R$88) · Isento com fatura ≥ R$10k/mês ou R$50k investidos no Itaú',iof:'6,38% + spread do banco em compras internacionais',juros:'~15,9%/mês'},
+    benefits:['2,2 pontos por dólar transferíveis para LATAM Pass, Smiles, TudoAzul e Multiplus','Acesso LoungeKey a 1.300+ salas VIP em aeroportos do mundo','Seguro viagem internacional completo','Assistência 24h Visa Infinite e concierge','Proteção de compras e garantia estendida','Gerente Personnalité dedicado + atendimento prioritário'],
+    ideal:'Quem tem renda de R$10k+ e já é correntista Itaú — ou quer migrar para o segmento Personnalité. É o melhor cartão de banco tradicional do Brasil: a combinação de milhas competitivas, LoungeKey amplo e suporte humano de qualidade é difícil de bater.',
+    notIdeal:'Quem gasta menos de R$10k/mês — a anuidade de R$578 não será compensada pelos benefícios. Nesse caso, Inter Win ou Nubank Ultravioleta entregam mais por menos.'}},
+
+  {id:'diners-black',name:'Diners Club Black',subtitle:'Mastercard World Elite',categories:['black','milhas','internacional'],
+   badges:[{label:'World Elite',cls:'badge-black'},{label:'Gastronomia',cls:'badge-gold'}],
+   anuidade:'R$ 1.200/ano',anuidade_cond:'Isento com fatura ≥ R$ 10.000/mês ou renda ≥ R$ 10.000',type:'credito',
+   visual:'linear-gradient(135deg,#1C1008 0%,#2D1A0A 50%,#4A2F10 100%)',brand:'Mastercard',
+   pros:['2 acessos mensais a salas VIP — sem limite anual','Mastercard World Elite: o tier mais alto da bandeira','Clube Diners: descontos exclusivos em restaurantes premium no Brasil e exterior'],
+   cons:['Anuidade elevada (R$1.200/ano) — isenção exige R$10k/mês','Programa de pontos menos competitivo em acúmulo por dólar'],
+   scores:{cashback:45,viagem:82,custo:60,acesso:58,atendimento:82},
+   vsData:{anuidade:'R$1.200/ano',isenção:'Fatura ≥ R$10k/mês ou renda ≥ R$10k',cashback:'Pontos Diners (não é cashback)',vip:'2 acessos/mês a salas VIP (LoungeKey)',milhas:'LATAM Pass, Smiles, TudoAzul',acesso:'Análise de crédito (renda ~R$10k+)'},
+   detail:{fees:{anuidade:'R$1.200/ano (isento com fatura ≥ R$10k/mês)',iof:'6,38%',juros:'~16,9%/mês'},
+    benefits:['2 acessos por mês a salas VIP (LoungeKey — 1.300+ salas)','Mastercard World Elite: o nível mais alto da Mastercard','Clube Diners: descontos em restaurantes premium no Brasil e no mundo','Transferência de pontos para LATAM Pass, Smiles e TudoAzul','Seguro viagem completo e assistência 24h','Proteção de compras, garantia estendida e concierge'],
+    ideal:'Quem viaja e frequenta restaurantes premium com regularidade. O Diners entrega 2 acessos de sala VIP por mês sem limite anual — para quem viaja 1-2x/mês, isso vale mais do que cartões com 4 acessos anuais. O Clube Diners em gastronomia não tem equivalente no Brasil.',
+    notIdeal:'Quem quer o maior acúmulo de milhas por dólar gasto — para isso, XP Infinite ou BRB são superiores. O Diners brilha em experiência e acesso, não em velocidade de acúmulo.'}},
 ];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -706,7 +900,8 @@ function renderCards(filter){
       .map(s=>`<div class="score-row"><span class="score-label">${s.l}</span><div class="score-bar-bg"><div class="score-bar-fill" data-val="${card.scores[s.k]}"></div></div><span class="score-val mono">${card.scores[s.k]}</span></div>`).join('');
     const warn=card.warning?`<div class="card-warning">${WI}${card.warning}</div>`:'';
     const typeBadge=card.type==='prepago'?'<span class="card-badge-type badge-prepago">Pré-pago</span>':'<span class="card-badge-type badge-credito">Crédito</span>';
-    el.innerHTML=`<div class="card-visual" style="background:${card.visual}"><div class="card-chip"></div>${typeBadge}<div class="card-number">•••• •••• •••• ••••</div><div class="card-name-visual">${card.name}</div><div class="card-brand-logo">${card.brand}</div><div class="card-shine"></div></div><div class="card-body"><div class="card-title">${card.name}</div><div class="card-subtitle">${card.subtitle}</div><div class="card-badges">${badges}</div><div class="card-anuidade"><span class="anuidade-label">Anuidade</span><span class="anuidade-val mono">${card.anuidade}</span><span class="anuidade-cond">· ${card.anuidade_cond}</span></div>${warn}<div class="pros-cons"><div><div class="pro-con-title pros">Positivos</div><ul class="pro-con-list pros-list">${pros}</ul></div><div><div class="pro-con-title cons">Negativos</div><ul class="pro-con-list cons-list">${cons}</ul></div></div><div class="scores">${scores}</div><button class="btn-detail" data-modal="${card.id}">Ver detalhes completos →</button></div>`;
+    const reqBlock=`<div class="card-requisito"><span class="card-req-icon">⚑</span><div class="card-req-body"><div class="card-req-label">Como conseguir</div><div class="card-req-text">${card.anuidade_cond}</div></div></div>`;
+    el.innerHTML=`<div class="card-visual" style="background:${card.visual}"><div class="card-chip"></div>${typeBadge}<div class="card-number">•••• •••• •••• ••••</div><div class="card-name-visual">${card.name}</div><div class="card-brand-logo">${card.brand}</div><div class="card-shine"></div></div><div class="card-body"><div class="card-title">${card.name}</div><div class="card-subtitle">${card.subtitle}</div><div class="card-badges">${badges}</div><div class="card-anuidade"><span class="anuidade-label">Anuidade</span><span class="anuidade-val mono">${card.anuidade}</span></div>${reqBlock}${warn}<div class="pros-cons"><div><div class="pro-con-title pros">Positivos</div><ul class="pro-con-list pros-list">${pros}</ul></div><div><div class="pro-con-title cons">Negativos</div><ul class="pro-con-list cons-list">${cons}</ul></div></div><div class="scores">${scores}</div><button class="btn-detail" data-modal="${card.id}">Ver detalhes completos →</button></div>`;
     grid.appendChild(el);
   });
   requestAnimationFrame(()=>{
@@ -1007,7 +1202,7 @@ document.getElementById('ai-key-save').onclick=function(){
 };
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// QUIZ
+// QUIZ — 5 perguntas
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const qA={};
 document.querySelectorAll('.quiz-option').forEach(btn=>{
@@ -1021,22 +1216,76 @@ document.querySelectorAll('.quiz-option').forEach(btn=>{
     else{ document.getElementById('step-'+step).classList.remove('active'); showResult(); }
   });
 });
+
 function showResult(){
-  const[sp,val,inv]=[qA[0],qA[1],qA[2]];
-  let recs=[],desc='';
-  if(inv==='ruim'){recs=['recargapay-inter','nubank-ultravioleta'];desc='Para aprovação facilitada, estas são as melhores opções com benefícios reais.';}
-  else if(val==='cripto'){recs=['bipa','binance-card'];desc='Para acumular cripto no dia a dia, estes são os únicos cartões com essa proposta no Brasil.';}
-  else if(val==='milhas'){if(inv==='sim40k')recs=['xp-infinite','brb-infinite','c6-carbon'];else if(inv==='sim25k')recs=['btg-black','c6-carbon','brb-infinite'];else recs=['c6-carbon','inter-black','nubank-ultravioleta'];desc='Para maximizar milhas e benefícios de viagem, estes cartões têm as melhores propostas.';}
-  else if(val==='cashback'){if(inv==='sim40k'||inv==='sim25k')recs=['recargapay-titan','sofisa-black','nubank-ultravioleta'];else recs=['nubank-ultravioleta','inter-win','recargapay-inter'];desc='Para cashback real em dinheiro, sem complicação de pontos ou milhas.';}
-  else if(val==='simplicidade'){recs=['inter-win','nubank-ultravioleta','nomad-infinite'];desc='Cartões com proposta simples, aprovação fácil e benefícios sem letras miúdas.';}
-  else{if(sp==='10k'||inv==='sim40k')recs=['xp-infinite','inter-black','btg-black'];else if(sp==='5k10k'||inv==='sim25k')recs=['c6-carbon','nubank-ultravioleta','inter-black'];else recs=['inter-win','nubank-ultravioleta','sofisa-black'];desc='Com base no seu perfil, estes cartões entregam o melhor custo-benefício.';}
+  // qA[0]=gasto, qA[1]=valor, qA[2]=viagem, qA[3]=investimento, qA[4]=resgate
+  const sp=qA[0], val=qA[1], viagem=qA[2], inv=qA[3], resgate=qA[4];
+  let recs=[], desc='';
+
+  // Negativado — prioridade máxima
+  if(inv==='ruim'){
+    recs=['recargapay-inter','bipa','inter-win'];
+    desc='Com score baixo ou negativado, estas opções oferecem aprovação acessível e benefícios reais sem exigir análise de crédito tradicional.';
+  }
+  // Cripto — perfil nítido
+  else if(val==='cripto'||resgate==='resgate-cripto'){
+    recs=['bipa','binance-card'];
+    desc='Para acumular cripto no dia a dia, estes são os únicos cartões com essa proposta no Brasil. BIPA foca em Bitcoin (Satsback), Binance Card aceita múltiplas criptos.';
+  }
+  // Viajante frequente internacional
+  else if(viagem==='viaja-inter'){
+    if(inv==='sim40k')recs=['nomad-infinite','nubank-ultravioleta','c6-carbon'];
+    else recs=['nomad-infinite','nubank-ultravioleta','nomad-infinite'];
+    desc='Para quem viaja ao exterior com frequência, IOF zero e benefícios internacionais são decisivos. Estes cartões eliminam taxas e maximizam o uso fora do Brasil.';
+  }
+  // Viajante frequente nacional — milhas
+  else if(val==='milhas'||viagem==='viaja-muito'){
+    if(inv==='sim40k')recs=['xp-infinite','c6-carbon','itau-personnalite'];
+    else if(inv==='sim25k')recs=['btg-black','c6-carbon','diners-black'];
+    else if(sp==='10k'||sp==='5k10k')recs=['c6-carbon','nubank-ultravioleta','inter-black'];
+    else recs=['c6-carbon','nubank-ultravioleta','inter-win'];
+    desc='Para maximizar milhas e benefícios de viagem, estes cartões têm as melhores propostas do mercado em 2026 — pontos que não expiram e acesso a salas VIP.';
+  }
+  // Cashback — quer dinheiro de volta
+  else if(val==='cashback'||resgate==='resgate-fatura'){
+    if(inv==='sim40k'||inv==='sim25k')recs=['recargapay-titan','sofisa-black','nubank-ultravioleta'];
+    else if(sp==='10k'||sp==='5k10k')recs=['nubank-ultravioleta','inter-black','sofisa-black'];
+    else recs=['nubank-ultravioleta','inter-win','recargapay-inter'];
+    desc='Para cashback real, direto e sem complicação de pontos ou milhas, estes cartões lideram com retorno concreto em reais.';
+  }
+  // Simplicidade + viaja pouco
+  else if(val==='simplicidade'||viagem==='viaja-pouco'){
+    if(inv==='sim40k'||inv==='sim25k')recs=['inter-black','c6-carbon','nubank-ultravioleta'];
+    else recs=['inter-win','nubank-ultravioleta','nomad-infinite'];
+    desc='Cartões com proposta clara, aprovação acessível e benefícios sem letras miúdas. Fáceis de entender e usar no cotidiano.';
+  }
+  // Perfil misto — heavy spender
+  else if(sp==='10k'){
+    if(inv==='sim40k')recs=['xp-infinite','inter-black','itau-personnalite'];
+    else recs=['inter-black','c6-carbon','nubank-ultravioleta'];
+    desc='Com alto volume de gastos, você se qualifica para os cartões mais premium do mercado — e pode extrair o máximo em salas VIP, pontos e benefícios exclusivos.';
+  }
+  // Perfil misto — médio spender
+  else if(sp==='5k10k'){
+    if(inv==='sim25k'||inv==='sim40k')recs=['c6-carbon','inter-black','sofisa-black'];
+    else recs=['c6-carbon','nubank-ultravioleta','inter-black'];
+    desc='No seu nível de gasto, estes cartões entregam a melhor relação entre anuidade (isenta com seu volume), benefícios de viagem e cashback.';
+  }
+  // Perfil base
+  else{
+    recs=['inter-win','nubank-ultravioleta','sofisa-black'];
+    desc='Com base no seu perfil, estes cartões entregam o melhor custo-benefício real — benefícios concretos sem exigências difíceis de cumprir.';
+  }
+
   document.getElementById('quiz-result-desc').textContent=desc;
   document.getElementById('result-cards').innerHTML=recs.map(id=>{
     const c=CARDS.find(x=>x.id===id);
+    if(!c)return'';
     return `<div class="result-card"><div class="result-card-dot"></div><div><div class="result-card-title">${c.name}</div><div class="result-card-reason">${c.subtitle} · Anuidade: ${c.anuidade}</div><button class="btn-detail" data-modal="${c.id}" style="margin-top:.65rem;padding:.45rem .8rem;font-size:.7rem;width:auto">Ver detalhes →</button></div></div>`;
   }).join('');
   document.getElementById('quiz-result').classList.add('show');
 }
+
 document.getElementById('btn-restart').onclick=function(){
   Object.keys(qA).forEach(k=>delete qA[k]);
   document.getElementById('quiz-result').classList.remove('show');
@@ -1111,10 +1360,100 @@ function observeReveal(){
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // INIT
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-renderCards('all');
+// Compute global ranking before first render
+const CARD_RANKS=(()=>{
+  const sorted=CARDS.map(c=>{
+    const s=c.scores;
+    return{id:c.id,avg:(s.cashback+s.viagem+s.custo+s.acesso+s.atendimento)/5};
+  }).sort((a,b)=>b.avg-a.avg);
+  const m={};
+  sorted.forEach((c,i)=>m[c.id]=i+1);
+  return m;
+})();
+
+// Override renderCards to sort when filter='ranking'
+const _origRender=renderCards;
+window.renderCards=function(filter){
+  if(filter==='ranking'){
+    _origRender('all');
+    const grid=document.getElementById('card-grid');
+    Array.from(grid.querySelectorAll('.card'))
+      .sort((a,b)=>{
+        const ia=a.querySelector('[data-modal]')?.dataset.modal;
+        const ib=b.querySelector('[data-modal]')?.dataset.modal;
+        return(CARD_RANKS[ia]||99)-(CARD_RANKS[ib]||99);
+      })
+      .forEach(c=>grid.appendChild(c));
+  } else {
+    _origRender(filter);
+  }
+};
+
+renderCards('ranking');
 populateVsSelects();
 checkApiKey();
 observeReveal();
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// RANKING BADGES
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function applyRankBadges(){
+  document.querySelectorAll('#card-grid .card').forEach(el=>{
+    if(el.querySelector('.rank-badge'))return;
+    const btn=el.querySelector('[data-modal]');
+    if(!btn)return;
+    const rank=CARD_RANKS[btn.dataset.modal];
+    if(!rank)return;
+    const cls=rank===1?'rank-1':rank===2?'rank-2':rank===3?'rank-3':'rank-other';
+    const b=document.createElement('div');
+    b.className='rank-badge '+cls;
+    b.title='Ranking geral #'+rank;
+    b.textContent='#'+rank;
+    const vis=el.querySelector('.card-visual');
+    if(vis)vis.appendChild(b);
+    if(rank<=3)el.classList.add('rank-top3');
+  });
+  const n=document.querySelectorAll('#card-grid .card').length;
+  const cnt=document.getElementById('collapse-count');
+  if(cnt)cnt.textContent=n+' cartão'+(n!==1?'s':'');
+}
+applyRankBadges();
+document.getElementById('filters').addEventListener('click',function(){
+  setTimeout(applyRankBadges,30);
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// COLLAPSE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let cardsCollapsed=false;
+const collBar=document.getElementById('collapse-bar');
+const collIcon=document.getElementById('collapse-icon');
+const collLabel=document.getElementById('collapse-label');
+const collWrap=document.getElementById('cards-collapsible');
+collBar.addEventListener('click',function(){
+  cardsCollapsed=!cardsCollapsed;
+  collWrap.classList.toggle('collapsed',cardsCollapsed);
+  collIcon.classList.toggle('rotated',cardsCollapsed);
+  collLabel.textContent=cardsCollapsed?'Cartões ocultos':'Exibindo cartões';
+  this.setAttribute('aria-expanded',String(!cardsCollapsed));
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// HERO EXIT — CTA desliza hero para cima e vai para #cards
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const heroEl=document.getElementById('hero');
+document.body.classList.add('hero-active');
+
+document.getElementById('hero-cta-btn').addEventListener('click',function(){
+  startMusicAuto();
+  heroEl.classList.add('hero-exit');
+  heroEl.addEventListener('transitionend',function(){
+    heroEl.style.display='none';
+    document.body.classList.remove('hero-active');
+    const cards=document.getElementById('cards');
+    if(cards)cards.scrollIntoView({behavior:'instant',block:'start'});
+  },{once:true});
+});
 </script>
 </body>
 </html>
